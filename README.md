@@ -16,8 +16,8 @@ How to Play (solution identification):
 - Click on the top left guide button for all the information
 
 How to Play (digestion track, WIP):
-- Click on the arrows on the bottom to swap between the solution making and digestion track.
-- Mix the solutions that are required based on the information given, then press pour
+- Click on the arrows on the bottom to swap between the solution lab and digestion track.
+- In the lab, mix the solutions that are required based on the information given, then press pour
 - Whenever you complete a task, the instructions will change to let you know what to do next. Click the guide icon in the lab if you don't know what the solutions do.
 - Repeat until food exits through the end
 - The arrows beside the digestion track allow you to move where you are looking at the track
