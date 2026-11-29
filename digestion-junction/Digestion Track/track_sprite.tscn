@@ -1,20 +1,37 @@
 [gd_scene format=3 uid="uid://c8alnhlfl0o1s"]
 
+[ext_resource type="Script" uid="uid://bkwrq87smehhl" path="res://Digestion Track/track_sprite.gd" id="1_1jktx"]
 [ext_resource type="Texture2D" uid="uid://crgtin7m1nvh" path="res://Sprites/Digestive Track/Back-most.png" id="1_caex3"]
 [ext_resource type="Texture2D" uid="uid://8wf8f5sdp2m7" path="res://Sprites/Digestive Track/gullet to small.png" id="2_2ye5d"]
+[ext_resource type="Texture2D" uid="uid://ix2c3m8x7j6u" path="res://Sprites/Digestive Track/hl_mouth.png" id="2_4nh54"]
+[ext_resource type="Texture2D" uid="uid://dbam7wo157uaq" path="res://Sprites/Digestive Track/hl_large.PNG" id="2_fy33d"]
 [ext_resource type="Texture2D" uid="uid://d3xs5oni2wpaf" path="res://Sprites/Digestive Track/gullet to small line.png" id="3_1jktx"]
+[ext_resource type="Texture2D" uid="uid://cpdecep0kxfa3" path="res://Sprites/Digestive Track/hl_gullet.png" id="3_vhlym"]
 [ext_resource type="Texture2D" uid="uid://c8d3narimlqua" path="res://Sprites/Digestive Track/Large intestine.png" id="4_fy33d"]
+[ext_resource type="Texture2D" uid="uid://b3o13j3fjs0yh" path="res://Sprites/Digestive Track/hl_stomach.png" id="4_tcaxj"]
 [ext_resource type="Texture2D" uid="uid://dmrx3tuc5dfge" path="res://Sprites/Digestive Track/Large line + gallbladder.png" id="5_4miwn"]
+[ext_resource type="Texture2D" uid="uid://bdtkxt5o3qndf" path="res://Sprites/Digestive Track/hl_small.PNG" id="5_6fxa7"]
 [ext_resource type="Texture2D" uid="uid://dmcgw2e6ldm6i" path="res://Sprites/Digestive Track/Bottom Teeth.png" id="6_wxwmn"]
+[ext_resource type="Texture2D" uid="uid://df7fxwnmvdlma" path="res://Sprites/Digestive Track/hl_liver.PNG" id="7_n4ick"]
 [ext_resource type="Texture2D" uid="uid://berqvk0bx6mpc" path="res://Sprites/Digestive Track/Top Teeth.png" id="7_u60gd"]
 [ext_resource type="Texture2D" uid="uid://bs4j8vjproog6" path="res://Sprites/Digestive Track/Mouth.png" id="8_4nh54"]
 
 [node name="Track Sprite" type="Node2D" unique_id=124884101]
 scale = Vector2(0.66, 0.66)
+script = ExtResource("1_1jktx")
+highlight_dict = Dictionary[String, Texture2D]({
+"Esophagus": ExtResource("3_vhlym"),
+"Large Intestine": ExtResource("2_fy33d"),
+"Liver": ExtResource("7_n4ick"),
+"Mouth": ExtResource("2_4nh54"),
+"Small Intestine": ExtResource("5_6fxa7"),
+"Stomach": ExtResource("4_tcaxj")
+})
 
 [node name="Highlight" type="Sprite2D" parent="." unique_id=335520460]
+z_index = 1
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("8_4nh54")
+texture = ExtResource("4_tcaxj")
 
 [node name="Liver and Pancreas" type="Sprite2D" parent="." unique_id=1956003997]
 texture = ExtResource("1_caex3")
@@ -24,13 +41,16 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("2_2ye5d")
 
 [node name="Gullet to small line" type="Sprite2D" parent="." unique_id=1489300451]
+z_index = 1
 texture = ExtResource("3_1jktx")
 
 [node name="Large" type="Sprite2D" parent="." unique_id=195403963]
+z_index = 2
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("4_fy33d")
 
 [node name="Large line" type="Sprite2D" parent="." unique_id=472522763]
+z_index = 3
 texture = ExtResource("5_4miwn")
 
 [node name="Teeth Bot" type="Sprite2D" parent="." unique_id=716912466]
@@ -42,4 +62,5 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("7_u60gd")
 
 [node name="Mouth" type="Sprite2D" parent="." unique_id=204167150]
+z_index = 1
 texture = ExtResource("8_4nh54")

@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var barrier_parent: StaticBody2D = $Barriers
+@onready var track_sprite: Node2D = $"Track Sprite"
 
 var barriers = []
 
@@ -8,7 +9,8 @@ var barriers = []
 var mouth_ans = ["mucin", "water", "amylase", "lysozyme"]
 var stomach_ans = ["rennin", "pepsin", "water", "mucin", "hydrochloric acid"]
 var intestine_ans = ["maltase", "lactase", "protease", "lipase"]
-var answers = [mouth_ans, stomach_ans, intestine_ans]
+var liver_ans = ["bile", "amylase", "lipase", "protease"]
+var answers = [mouth_ans, stomach_ans, liver_ans, intestine_ans]
 var current_ans
 
 #teeth
@@ -52,17 +54,23 @@ func _ready() -> void:
 		i.body_exited.connect(force_exited.bind(i))
 
 func area_complete():
-	current_ans = answers.pop_front()
-	var bar = barriers.pop_front()
-	bar.queue_free()
-	force_areas.pop_front().monitoring = true
-	
+	if answers != []:
+		current_ans = answers.pop_front()
+	if barriers != []:
+		var bar = barriers.pop_front()
+		bar.queue_free()
+	if force_areas != []:
+		force_areas.pop_front().monitoring = true
+
+func update_hl(key : String):
+	track_sprite.update_highlight(key)
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_down") and !teeth_moving:
 		move_teeth()
 	if decay > 0:
 		peristalsis()
-	#decay -= delta
+	decay -= delta
 	#if intestine_peri:
 		#for i in intestines:
 			#var follow = i.get_node("Intestine Path")

@@ -33,6 +33,7 @@ var sections = 0
 @export var track_resource : track_list
 var titles 
 var guide 
+var locations
 
 #Peristalsis
 var peri_startable = false
@@ -53,6 +54,7 @@ func _process(delta: float) -> void:
 		game_panel.show()
 		peri_startable = false
 	if peri_ongoing and track.bit_count < 4:
+		sections += 1
 		update_prompt()
 		game_panel.hide()
 		track.decay = 35
@@ -61,16 +63,18 @@ func _process(delta: float) -> void:
 func _ready() -> void:
 	titles = track_resource.goal_titles
 	guide = track_resource.goal_desc
+	locations = track_resource.location
 	labels = components.get_children()
 	answers = track.current_ans
-	sections += 1
 	update_prompt()
 	update_labels()
 	track.connect("peri_start", peri_start)
 
 func update_prompt():
-	prompt_title.text = titles[sections]
-	prompt_desc.text = guide[sections]
+	if sections <= 6:
+		prompt_title.text = titles[sections]
+		prompt_desc.text = guide[sections]
+		track.update_hl(locations[sections])
 
 func _on_to_track_pressed() -> void:
 	if at_lab:
@@ -95,7 +99,6 @@ func _on_to_lab_pressed() -> void:
 		at_lab = true
 
 func _on_pour_solution_pressed() -> void:
-	success()
 	var incorrect = solution_maker.components.duplicate()
 	for i in solution_maker.components:
 		if answers.has(i):

@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://ci5311r6qhqwo" path="res://Sprites/Artboard 2.png" id="13_vp72e"]
 [ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="14_4e0s8"]
 [ext_resource type="StyleBox" uid="uid://lj46n5gbr6u1" path="res://Styleboxes/Orange Screen Filled.tres" id="16_uxcu0"]
+[ext_resource type="PackedScene" uid="uid://5g5gm3cjpa1n" path="res://tutorial.tscn" id="21_ptpfu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 0.8980392, 0.75686276, 1)
@@ -37,7 +38,7 @@ point_count = 34
 [sub_resource type="Curve2D" id="Curve2D_j0l6e"]
 bake_interval = 200.43
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -81, 487, 0, 0, 0, 0, -140, 534, 0, 0, 0, 0, -203, 435, 0, 0, 0, 0, -197, 348, 0, 0, 0, 0, -165, 276, 0, 0, 0, 0, -56, 307, 0, 0, 0, 0, 62, 294, 0, 0, 0, 0, 137, 251, 0, 0, 0, 0, 165, 235, 0, 0, 0, 0, 189, 242, 0, 0, 0, 0, 211, 344, 0, 0, 0, 0, 137, 574, 0, 0, 0, 0, -9, 594, 0, 0, 0, 0, -7, 684)
+"points": PackedVector2Array(0, 0, 0, 0, -81, 487, 0, 0, 0, 0, -152, 514, 0, 0, 0, 0, -203, 435, 0, 0, 0, 0, -197, 348, 0, 0, 0, 0, -165, 276, 0, 0, 0, 0, -56, 307, 0, 0, 0, 0, 62, 294, 0, 0, 0, 0, 131, 265, 0, 0, 0, 0, 167, 245, 0, 0, 0, 0, 199, 268, 0, 0, 0, 0, 211, 344, 0, 0, 0, 0, 137, 574, 0, 0, 0, 0, -9, 594, 0, 0, 0, 0, -7, 684)
 }
 point_count = 14
 
@@ -74,6 +75,7 @@ icon = ExtResource("3_0mwfd")
 flat = true
 
 [node name="MarginContainer" parent="Solution Maker" unique_id=485784704 instance=ExtResource("4_j0l6e")]
+visible = false
 offset_left = -4.0
 offset_top = 8.000001
 offset_right = -4.0
@@ -157,16 +159,17 @@ position = Vector2(0, -2)
 curve = SubResource("Curve2D_j0l6e")
 
 [node name="Track Spawner" parent="Track Spot" unique_id=261790585 instance=ExtResource("6_44aes")]
-position = Vector2(-138, -48)
+position = Vector2(-118, -39)
 script = ExtResource("7_44aes")
 molecule_list = ExtResource("8_x4dda")
 small_mol = ExtResource("12_0mwfd")
-num = 40
+num = 35
 
 [node name="Bottom_Right" parent="Track Spot/Track Spawner" index="1" unique_id=41511551]
 position = Vector2(19, 9)
 
 [node name="Track Screen" type="Panel" parent="." unique_id=2067161380 groups=["movable"]]
+z_index = 5
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -439,6 +442,59 @@ position = Vector2(527, 212)
 
 [node name="Marker2D2" type="Marker2D" parent="Game Panel" unique_id=1642215591]
 position = Vector2(33, 35)
+
+[node name="Tutorial" parent="." unique_id=1658313224 instance=ExtResource("21_ptpfu")]
+layer = 7
+visible = false
+offset = Vector2(1280, 0)
+transform = Transform2D(1, 0, 0, 1, 1280, 0)
+follow_viewport_enabled = true
+
+[node name="Label" type="Label" parent="Tutorial" unique_id=665459604]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -383.0
+offset_top = 39.0
+offset_right = 389.0
+offset_bottom = 123.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_uxcu0")
+theme_override_font_sizes/font_size = 48
+text = "Goal: Digest the Food"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Label2" type="Label" parent="Tutorial" unique_id=1252021280]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -456.5
+offset_top = 153.0
+offset_right = 462.5
+offset_bottom = 583.0
+grow_horizontal = 2
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("5_uxcu0")
+theme_override_font_sizes/font_size = 36
+text = "Read the tasks displayed on the top left.
+Move between the lab and digestive track with the arrows.
+
+Identify what solutions are needed based on the instructions and 
+your knowledge. Mix them together in the lab and click \"Pour Mixture\".
+
+Click the guide icon in the lab to remember the solutions."
+horizontal_alignment = 1
+
+[node name="ForwardArrow" type="Sprite2D" parent="Tutorial" unique_id=878320624]
+position = Vector2(1194.0001, 233)
+scale = Vector2(0.6403509, 0.6403509)
+texture = ExtResource("2_vb88u")
+
+[node name="Guide(1)" type="Sprite2D" parent="Tutorial" unique_id=1352935776]
+position = Vector2(1178, 528.99994)
+scale = Vector2(0.21874979, 0.21874979)
+texture = ExtResource("3_0mwfd")
 
 [connection signal="pressed" from="Solution Maker/Guide Button" to="." method="_on_guide_button_pressed"]
 [connection signal="pressed" from="Solution Maker/Close" to="." method="_on_close_pressed"]

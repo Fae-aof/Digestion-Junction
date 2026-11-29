@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 
 func enter_big():
 	path_2d = large_path
+	z_index = 2
 	set_collision_layer_value(3, true)
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(3, true)
