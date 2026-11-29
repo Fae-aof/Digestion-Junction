@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fm5xdxl86qsr"]
 
 [ext_resource type="Script" uid="uid://cu3glyhuik1e4" path="res://Digestion Track/track.gd" id="1_8ygy3"]
-[ext_resource type="Texture2D" uid="uid://bnsuxuy8g1inc" path="res://Milestone 1 Sprites/Track (1).png" id="2_cg5vd"]
+[ext_resource type="PackedScene" uid="uid://c8alnhlfl0o1s" path="res://Digestion Track/track_sprite.tscn" id="2_cg5vd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
 size = Vector2(225, 61)
@@ -38,9 +38,7 @@ point_count = 14
 [node name="Track" type="Node2D" unique_id=1314885506]
 script = ExtResource("1_8ygy3")
 
-[node name="LineartOfTrack" type="Sprite2D" parent="." unique_id=258166570]
-scale = Vector2(0.66, 0.66)
-texture = ExtResource("2_cg5vd")
+[node name="LineartOfTrack" parent="." unique_id=1436195930 instance=ExtResource("2_cg5vd")]
 
 [node name="Main Body" type="StaticBody2D" parent="." unique_id=505990516]
 scale = Vector2(0.99999994, 0.99999994)

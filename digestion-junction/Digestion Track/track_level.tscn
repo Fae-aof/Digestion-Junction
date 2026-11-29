@@ -19,9 +19,13 @@
 [ext_resource type="Script" uid="uid://b6m6hpnev7tx3" path="res://Digestion Track/push.gd" id="12_c1ukn"]
 [ext_resource type="Texture2D" uid="uid://ci5311r6qhqwo" path="res://Sprites/Artboard 2.png" id="13_vp72e"]
 [ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="14_4e0s8"]
+[ext_resource type="StyleBox" uid="uid://lj46n5gbr6u1" path="res://Styleboxes/Orange Screen Filled.tres" id="16_uxcu0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 0.8980392, 0.75686276, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5gy4"]
+bg_color = Color(0.9999998, 0.85182434, 0.65583014, 1)
 
 [sub_resource type="Curve2D" id="Curve2D_0mwfd"]
 bake_interval = 200.43
@@ -124,6 +128,17 @@ flat = true
 position = Vector2(1280, 0)
 anchor_mode = 0
 
+[node name="Track Screen2" type="Panel" parent="." unique_id=2052223134 groups=["movable"]]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 749.0
+offset_top = -3.0
+offset_right = 1282.0
+offset_bottom = 721.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_v5gy4")
+
 [node name="Track Spot" type="Node2D" parent="." unique_id=14424720]
 top_level = true
 position = Vector2(2315, 169)
@@ -171,7 +186,7 @@ offset_top = 23.0
 offset_right = 658.0
 offset_bottom = 193.0
 grow_horizontal = 0
-theme_override_styles/panel = ExtResource("10_vp72e")
+theme_override_styles/panel = ExtResource("16_uxcu0")
 
 [node name="MarginContainer" type="MarginContainer" parent="Prompts" unique_id=2098558659]
 layout_mode = 1
@@ -279,7 +294,7 @@ offset_top = 231.0
 offset_right = 652.0
 offset_bottom = 545.0
 grow_horizontal = 0
-theme_override_styles/panel = ExtResource("10_vp72e")
+theme_override_styles/panel = ExtResource("16_uxcu0")
 
 [node name="MarginContainer" type="MarginContainer" parent="Answers2" unique_id=84726359]
 layout_mode = 1
