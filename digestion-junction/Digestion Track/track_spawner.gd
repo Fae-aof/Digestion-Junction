@@ -5,7 +5,6 @@ extends Node2D
 @export var molecule_list : molecule_List 
 @export var small_mol : PackedScene
 @export var num : int
-@export var cooldown : float
 var nutrient_scene
 var x
 var y
@@ -28,17 +27,17 @@ func _ready() -> void:
 		add_child(nutrient)
 
 
-func _process(delta: float) -> void:
-	time += delta
-	if time > cooldown and on:
-		for i in num:
-			var nutrient = small_mol.instantiate()
-			nutrient.global_position = Vector2(randf_range(-x, x), randf_range(-y, y))
-			#nutrient.min_time += 15
-			#nutrient.max_time += 25
-			add_child(nutrient)
-		time = 0
-		
+#func _process(delta: float) -> void:
+	#time += delta
+	#if time > cooldown and on:
+		#for i in num:
+			#var nutrient = small_mol.instantiate()
+			#nutrient.global_position = Vector2(randf_range(-x, x), randf_range(-y, y))
+			##nutrient.min_time += 15
+			##nutrient.max_time += 25
+			#add_child(nutrient)
+		#time = 0
+		#
 	
 # Called when the node enters the scene tree for the first time.
 #func _ready() -> void:

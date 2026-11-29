@@ -14,6 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="12_3d3ev"]
 [ext_resource type="Texture2D" uid="uid://dte0y7biwrxkh" path="res://Sprites/Molecules/mol_protein.png" id="13_0srti"]
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="14_atwgk"]
+[ext_resource type="PackedScene" uid="uid://5g5gm3cjpa1n" path="res://tutorial.tscn" id="15_atwgk"]
+[ext_resource type="Texture2D" uid="uid://1t8bu42w3jd2" path="res://Sprites/orange flask.png" id="16_104fb"]
+[ext_resource type="Texture2D" uid="uid://dyk774vcohaua" path="res://Sprites/Screenshot 2026-11-29 101916.png" id="17_104fb"]
+[ext_resource type="Texture2D" uid="uid://bst06dmdi0dau" path="res://Sprites/Screenshot 2026-11-29 102106.png" id="18_m8set"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_01go3"]
 content_margin_left = 0.0
@@ -181,6 +185,58 @@ text = "lipase breaks fats into lipids"
 position = Vector2(488, 182.99997)
 scale = Vector2(0.59999937, 0.59999937)
 texture = ExtResource("14_atwgk")
+
+[node name="Tutorial" parent="." unique_id=1658313224 instance=ExtResource("15_atwgk")]
+
+[node name="Label" type="Label" parent="Tutorial" unique_id=2063604856]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -383.0
+offset_top = 39.0
+offset_right = 389.0
+offset_bottom = 123.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("11_qfol3")
+theme_override_font_sizes/font_size = 48
+text = "Goal: Label Solutions"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Label2" type="Label" parent="Tutorial" unique_id=1737889013]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 153.0
+offset_right = 456.0
+offset_bottom = 583.0
+grow_horizontal = 2
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("11_qfol3")
+theme_override_font_sizes/font_size = 36
+text = "Click on the flasks           to add them to the beaker
+Click on molecule buttons                    to add to the beaker
+Follow the instructions written
+
+Click on the blank labels and type your answer
+Click                   to check your answers!"
+horizontal_alignment = 1
+
+[node name="OrangeFlask" type="Sprite2D" parent="Tutorial" unique_id=1684610615]
+position = Vector2(578.00006, 158.00002)
+scale = Vector2(0.38829783, 0.38829783)
+texture = ExtResource("16_104fb")
+
+[node name="Screenshot20261129101916" type="Sprite2D" parent="Tutorial" unique_id=735122924]
+position = Vector2(687, 235)
+scale = Vector2(0.91379297, 0.91379297)
+texture = ExtResource("17_104fb")
+
+[node name="Screenshot20261129102106" type="Sprite2D" parent="Tutorial" unique_id=359461442]
+position = Vector2(498.00006, 468.00003)
+scale = Vector2(0.6506849, 0.65068495)
+texture = ExtResource("18_m8set")
 
 [connection signal="pressed" from="Forward" to="." method="_on_forward_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

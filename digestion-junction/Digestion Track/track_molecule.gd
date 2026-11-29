@@ -6,26 +6,34 @@ extends RigidBody2D
 
 var too_big = true
 var bites_cap = 4
+var breaking = false
 
 
 func shrink():
+	if breaking and !is_queued_for_deletion():
+		return
 	if bites_cap > 0:
 		var random = randi_range(1, 9)
 		if random > 7:
-			for i in randi_range(2, 3):
-				call_deferred("spawn_bit", global_position)
-			queue_free()
-		else:
+			breakdown()
+		else: 
 			bites_cap -= 1
 	else:
-		for i in randi_range(2, 3):
-			call_deferred("spawn_bit", global_position)
-		queue_free()
+		breakdown()
+
+func breakdown():
+	breaking = true
+	var pos = global_position
+	for i in randi_range(2, 3):
+		var new_pos = global_position + Vector2(randf_range(-10, 10), randf_range(-8, 0))
+		call_deferred("spawn_bit", new_pos)
+	queue_free()
 	
 func spawn_bit(pos : Vector2):
 	var mol = bit_scene.instantiate()
+	mol.position = get_parent().to_local(pos)
 	get_parent().add_child(mol)
-	mol.global_position = pos
+	
 
 
 

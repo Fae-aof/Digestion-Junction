@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://5g5gm3cjpa1n"]
+
+[ext_resource type="Script" uid="uid://cwekp4by826cm" path="res://tutorial.gd" id="1_yb1ct"]
+[ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="2_ehuit"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yb1ct"]
+bg_color = Color(0.12, 0.12, 0.12, 0.9490196)
+
+[node name="Tutorial" type="CanvasLayer" unique_id=1658313224]
+process_mode = 3
+layer = 5
+script = ExtResource("1_yb1ct")
+
+[node name="Panel" type="Panel" parent="." unique_id=1185764867]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yb1ct")
+
+[node name="Button" type="Button" parent="." unique_id=1688162865]
+offset_left = 529.0
+offset_top = 583.0
+offset_right = 785.0
+offset_bottom = 677.0
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = ExtResource("2_ehuit")
+text = "Close"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

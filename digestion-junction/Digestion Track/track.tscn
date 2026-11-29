@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fm5xdxl86qsr"]
 
 [ext_resource type="Script" uid="uid://cu3glyhuik1e4" path="res://Digestion Track/track.gd" id="1_8ygy3"]
-[ext_resource type="Texture2D" uid="uid://ylj8xtxs7vad" path="res://Milestone 1 Sprites/Track.png" id="2_iwefv"]
+[ext_resource type="Texture2D" uid="uid://bnsuxuy8g1inc" path="res://Milestone 1 Sprites/Track (1).png" id="2_cg5vd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
 size = Vector2(225, 61)
@@ -20,45 +20,6 @@ size = Vector2(75, 440)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 size = Vector2(378.5, 126)
-
-[sub_resource type="Curve2D" id="Curve2D_cg5vd"]
-bake_interval = 0.01
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -133, 320, 0, 0, 0, 0, -123, 320, 0, 0, 0, 0, -57, 370, 0, 0, 0, 0, 68, 394)
-}
-point_count = 4
-
-[sub_resource type="Curve2D" id="Curve2D_iwefv"]
-bake_interval = 67.22
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 99, 446, 0, 0, 0, 0, 107, 339, 0, 0, 0, 0, 144, 306)
-}
-point_count = 3
-
-[sub_resource type="Curve2D" id="Curve2D_yxxdd"]
-bake_interval = 37.0
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 126, 542, 0, 0, 0, 0, 106, 520, 0, 0, 0, 0, 94, 483, 0, 0, 0, 0, 55, 430, 0, 0, 0, 0, -30, 418)
-}
-point_count = 5
-
-[sub_resource type="Curve2D" id="Curve2D_nihj5"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -59, 408, 0, 0, 0, 0, -9, 455, 0, 0, 0, 0, 44, 467, 0, 0, 0, 0, 67, 493)
-}
-point_count = 4
-
-[sub_resource type="Curve2D" id="Curve2D_jbejm"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 91, 527, 0, 0, 0, 0, 67, 533, 0, 0, 0, 0, 52, 539, 0, 0, 0, 0, 29, 535, 0, 0, 0, 0, 12, 521, 0, 0, 0, 0, -16, 496, 0, 0, 0, 0, -58, 468, 0, 0, 0, 0, -98, 395, 0, 0, 0, 0, -121, 364)
-}
-point_count = 9
-
-[sub_resource type="Curve2D" id="Curve2D_effgm"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 170, 268, 0, 0, 0, 0, 145, 398, 0, 0, 0, 0, 119, 510)
-}
-point_count = 3
 
 [sub_resource type="Curve2D" id="Curve2D_3vi2n"]
 bake_interval = 200.43
@@ -79,24 +40,25 @@ script = ExtResource("1_8ygy3")
 
 [node name="LineartOfTrack" type="Sprite2D" parent="." unique_id=258166570]
 scale = Vector2(0.66, 0.66)
-texture = ExtResource("2_iwefv")
+texture = ExtResource("2_cg5vd")
 
 [node name="Main Body" type="StaticBody2D" parent="." unique_id=505990516]
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Right 1" type="CollisionPolygon2D" parent="Main Body" unique_id=1963449894]
-polygon = PackedVector2Array(85, -367, 119, -488, 116, -649, -116, -696, -200, -663, -145, -616, -9, -586, 15, -560, 15, -494, 7, -359, 12.237061, -265.83472, 26, -21, 88, -6, 97, -195)
+position = Vector2(-8, 0)
+polygon = PackedVector2Array(85, -367, 119, -488, 116, -649, -116, -696, -200, -663, -166, -609, -8, -592, 15, -560, 15, -494, 7, -359, 12.237061, -265.83472, 26, -21, 88, -6, 97, -195)
 
 [node name="Left 1" type="CollisionPolygon2D" parent="Main Body" unique_id=1514394002]
-polygon = PackedVector2Array(-243, -558, -163, -501, -92, -494, -87, -435, -71, -18, -20, -20, -26, -508, -51, -531, -85, -547, -185, -573, -202, -602)
+polygon = PackedVector2Array(-243, -558, -163, -501, -92, -494, -87, -435, -71, -18, -20, -20, -26, -508, -48, -538, -154, -548, -185, -573, -202, -602)
 
 [node name="Left 2" type="CollisionPolygon2D" parent="Main Body" unique_id=441769106]
 position = Vector2(133, 570)
-polygon = PackedVector2Array(-191, -623, -189, -512, -137, -476, -190, -470, -232, -466, -323, -389, -339, -258, -360, -124, -288, -3, -175, 64, -158, 1, -234.99998, -36.99994, -254.99998, -95.99994, -268, -113.99994, -272, -149.99994, -291, -192.99994, -290, -240.99994, -272, -264, -269, -390, -237, -426, -153, -431, -119, -411, -78, -417, -79, -449, -114, -502, -129, -516, -158, -616)
+polygon = PackedVector2Array(-191, -623, -189, -512, -137, -476, -190, -470, -232, -466, -323, -389, -339, -258, -360, -124, -288, -3, -175, 64, -158, 1, -234.99998, -36.99994, -254.99998, -95.99994, -268, -113.99994, -272, -149.99994, -291, -192.99994, -290, -240.99994, -272, -264, -255.99998, -374.99994, -230.99998, -412.99994, -193.99998, -425.99994, -116.999985, -404.99994, -78, -417, -79, -449, -114, -502, -129, -516, -158, -616)
 
 [node name="Right 2" type="CollisionPolygon2D" parent="Main Body" unique_id=535582447]
 position = Vector2(310, 687)
-polygon = PackedVector2Array(-282, -709, -222, -662, -152, -669, -116, -600, -143, -503, -187, -452, -238.99997, -447.99994, -275.99997, -455.99994, -301.99997, -468.99994, -343, -493, -377, -493, -387, -458, -380, -424, -356, -353, -279, -353, -201, -373, -154.99997, -399.99994, -138.99997, -383.99994, -148.99997, -304.99994, -174.99997, -219.99994, -186.99997, -160.99994, -203.99997, -140.99994, -228.99997, -139.99994, -288.99997, -124.99994, -277, -78, -221, -74, -163, -73, -63, -286, -92, -507, -94, -708, -269, -742)
+polygon = PackedVector2Array(-282, -709, -280.99997, -663.99994, -273.99997, -627.99994, -235.99997, -631.99994, -201.99997, -673.99994, -152, -669, -130.99997, -598.99994, -156.99997, -517.99994, -204.99997, -474.99994, -240.99997, -458.99994, -273.99997, -459.99994, -307.99997, -480.99994, -342.99997, -500.99994, -377, -493, -387, -458, -380, -424, -356, -353, -279, -353, -201, -373, -154.99997, -399.99994, -138.99997, -383.99994, -148.99997, -304.99994, -174.99997, -219.99994, -186.99997, -160.99994, -203.99997, -140.99994, -228.99997, -139.99994, -288.99997, -124.99994, -277, -78, -221, -74, -163, -73, -63, -286, -92, -507, -94, -708, -269, -742)
 
 [node name="Large Intestine" type="StaticBody2D" parent="." unique_id=10203382]
 visible = false
@@ -106,9 +68,10 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Large Intestine" unique_id=993663793]
-polygon = PackedVector2Array(-37, 383, -16, 370, -23, 280, 33, 264, 102, 263, 142, 216, 173, 103, 180, -6, 175, -43, 150, -36, 102, 9, 22, 30, -52, 38, -118, 19, -156, 1, -174, 57, -164, 111, -124, 182, -109, 152, -67, 135, -52, 200, -91, 240, -143, 266, -192, 227, -224, 108, -211, 14, -196, -53, -162, -66, -111, -36, -22, -31, 54, -36, 147, -88, 204, -119, 224, -101, 229, -28, 224, 52, 215, 145, 184, 230, 146, 290, 78, 301, 33, 301, 15, 316, 16, 380, 276, 374, 287, -161, -241, -142, -290, 150, -237, 321)
+polygon = PackedVector2Array(-37, 383, -16, 370, -23, 280, 26, 276, 100, 271, 133, 204, 170, 106, 180, -6, 154, -23, 102, 9, 22, 22, -47, 28, -114, 22, -156, 1, -166, 58, -164, 88, -155, 107, -129, 179, -123, 168, -144, 128, -107, 128, -90, 169, -93, 182, -98, 234, -143, 266, -192, 227, -227, 108, -211, 14, -196, -53, -162, -66, -111, -36, -23, -22, 39, -25, 142, -79, 185, -99, 224, -101, 229, -28, 226, 51, 231, 102, 215, 145, 184, 230, 171, 275, 141, 309, 104, 309, 68, 307, 33, 301, 15, 316, 16, 380, 276, 374, 287, -161, -241, -142, -290, 150, -237, 321)
 
 [node name="Small intestine" type="StaticBody2D" parent="." unique_id=516021311]
+visible = false
 position = Vector2(123, 410)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Small intestine" unique_id=429985225]
@@ -128,9 +91,8 @@ position = Vector2(9, -46)
 polygon = PackedVector2Array(-41, -458, 22, -458, 23.368835, -480.58572, -19, -538, -53, -495, -76, -493)
 
 [node name="Stomach" type="CollisionPolygon2D" parent="Barriers" unique_id=189679716]
-position = Vector2(-112, 731)
-polygon = PackedVector2Array(-41, -456, 52, -451, 72, -500, -47, -506)
-disabled = true
+position = Vector2(-40, 656)
+polygon = PackedVector2Array(-41, -456, 28, -448, 37, -503, -42, -521)
 
 [node name="Small intestine" type="CollisionPolygon2D" parent="Barriers" unique_id=1211630617]
 position = Vector2(-14, 1074)
@@ -156,7 +118,7 @@ position = Vector2(-23, 84)
 shape = SubResource("RectangleShape2D_8vrlf")
 
 [node name="Esoph" type="Area2D" parent="." unique_id=1805188069]
-position = Vector2(164, -430)
+position = Vector2(0, -430)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Esoph" unique_id=1982887281]
 position = Vector2(-8, 3)
@@ -226,108 +188,10 @@ metadata/force_loc = "stomach"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Force Areas/Stomach" unique_id=1650635375]
 position = Vector2(123, 773)
-polygon = PackedVector2Array(-54, -157, -198, -207, -139, -264, -140, -258, -110, -232, 53, -238, 37, -149)
+polygon = PackedVector2Array(-54, -157, -198, -207, -139, -264, -140, -258, -109, -243, 53, -238, 37, -149)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1464637718]
 position = Vector2(0, 462)
-
-[node name="Intesetine Peri Parent" type="Node2D" parent="." unique_id=936427632]
-visible = false
-
-[node name="Path2D" type="Path2D" parent="Intesetine Peri Parent" unique_id=601002267]
-position = Vector2(-1, -1)
-curve = SubResource("Curve2D_cg5vd")
-
-[node name="Intestine Path" type="PathFollow2D" parent="Intesetine Peri Parent/Path2D" unique_id=1882643006]
-position = Vector2(-133, 320)
-
-[node name="Small intestine2" type="StaticBody2D" parent="Intesetine Peri Parent/Path2D/Intestine Path" unique_id=1534775031]
-position = Vector2(7.891159, -4.767578)
-rotation = 1.5707964
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Intesetine Peri Parent/Path2D/Intestine Path/Small intestine2" unique_id=888473541]
-position = Vector2(-23, -5)
-polygon = PackedVector2Array(-4.4875183, 2, 46.4104, 2, 48, 10, -6, 10)
-
-[node name="Path2D2" type="Path2D" parent="Intesetine Peri Parent" unique_id=1602657624]
-position = Vector2(-1, -1)
-curve = SubResource("Curve2D_iwefv")
-
-[node name="Intestine Path" type="PathFollow2D" parent="Intesetine Peri Parent/Path2D2" unique_id=1059213473]
-position = Vector2(99, 446)
-rotation = -1.4961689
-
-[node name="Small intestine2" type="StaticBody2D" parent="Intesetine Peri Parent/Path2D2/Intestine Path" unique_id=542882496]
-position = Vector2(7.891159, -4.767578)
-rotation = 1.5707964
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Intesetine Peri Parent/Path2D2/Intestine Path/Small intestine2" unique_id=1736326641]
-position = Vector2(-21.47444, -0.37663364)
-polygon = PackedVector2Array(-4.4875183, 2, 34.538574, 2.0000153, 47.79135, 2, 48, 10, -6, 10)
-
-[node name="Path2D3" type="Path2D" parent="Intesetine Peri Parent" unique_id=1890508177]
-position = Vector2(-1, -1)
-curve = SubResource("Curve2D_yxxdd")
-
-[node name="Intestine Path" type="PathFollow2D" parent="Intesetine Peri Parent/Path2D3" unique_id=193862218]
-position = Vector2(126, 542)
-rotation = -2.3086114
-
-[node name="Small intestine2" type="StaticBody2D" parent="Intesetine Peri Parent/Path2D3/Intestine Path" unique_id=351226806]
-position = Vector2(7.891159, -4.767578)
-rotation = 1.5707964
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Intesetine Peri Parent/Path2D3/Intestine Path/Small intestine2" unique_id=313097206]
-position = Vector2(-21.47444, -0.37663364)
-polygon = PackedVector2Array(-4.4875183, 2, 34.538574, 2.0000153, 47.79135, 2, 48, 10, -6, 10)
-
-[node name="Path2D4" type="Path2D" parent="Intesetine Peri Parent" unique_id=547977462]
-position = Vector2(-1, -1)
-curve = SubResource("Curve2D_nihj5")
-
-[node name="Intestine Path" type="PathFollow2D" parent="Intesetine Peri Parent/Path2D4" unique_id=542402731]
-position = Vector2(-59, 408)
-rotation = 0.7544802
-
-[node name="Small intestine2" type="StaticBody2D" parent="Intesetine Peri Parent/Path2D4/Intestine Path" unique_id=937033947]
-position = Vector2(7.891159, -4.767578)
-rotation = 1.5707964
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Intesetine Peri Parent/Path2D4/Intestine Path/Small intestine2" unique_id=326667910]
-position = Vector2(-21.47444, -0.37663364)
-polygon = PackedVector2Array(-4.4875183, 2, 34.538574, 2.0000153, 47.79135, 2, 48, 10, -2.8949585, 9.285423)
-
-[node name="Path2D5" type="Path2D" parent="Intesetine Peri Parent" unique_id=126133927]
-position = Vector2(-1, -1)
-curve = SubResource("Curve2D_jbejm")
-
-[node name="Intestine Path" type="PathFollow2D" parent="Intesetine Peri Parent/Path2D5" unique_id=541660206]
-position = Vector2(91, 527)
-rotation = 2.896614
-
-[node name="Small intestine2" type="StaticBody2D" parent="Intesetine Peri Parent/Path2D5/Intestine Path" unique_id=857109005]
-position = Vector2(7.891159, -4.767578)
-rotation = 1.5707964
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Intesetine Peri Parent/Path2D5/Intestine Path/Small intestine2" unique_id=82637536]
-position = Vector2(-21.47444, -0.37663364)
-polygon = PackedVector2Array(-4.4875183, 2, 34.538574, 2.0000153, 47.79135, 2, 48, 10, -2.8949585, 9.285423)
-
-[node name="Path2D6" type="Path2D" parent="Intesetine Peri Parent" unique_id=984300915]
-position = Vector2(-1, -1)
-curve = SubResource("Curve2D_effgm")
-
-[node name="Intestine Path" type="PathFollow2D" parent="Intesetine Peri Parent/Path2D6" unique_id=355881102]
-position = Vector2(170, 268)
-rotation = 1.7607846
-
-[node name="Small intestine2" type="StaticBody2D" parent="Intesetine Peri Parent/Path2D6/Intestine Path" unique_id=1713092082]
-position = Vector2(7.891159, -4.767578)
-rotation = 1.5707964
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Intesetine Peri Parent/Path2D6/Intestine Path/Small intestine2" unique_id=256677753]
-position = Vector2(-21.47444, -0.37663364)
-polygon = PackedVector2Array(-4.4875183, 2, 34.538574, 2.0000153, 47.79135, 2, 48, 10, -2.8949585, 9.285423)
 
 [node name="Intesetine Peri Parent2" type="Node2D" parent="." unique_id=340941505 groups=["path"]]
 visible = false

@@ -58,7 +58,7 @@ func area_complete():
 	force_areas.pop_front().monitoring = true
 	
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_down"):
+	if Input.is_action_just_pressed("ui_down") and !teeth_moving:
 		move_teeth()
 	if decay > 0:
 		peristalsis()
@@ -84,16 +84,12 @@ func move_teeth():
 		teeth_moving = true
 		teeth_count += 1
 		var y_cord = 74
-		var mid_cord = 30
-		#var tweenT = create_tween()
-		#tweenT.tween_property(top_teeth, "position", Vector2 (0,-mid_cord), 0.15)
 		var tweenB = create_tween()
 		tweenB.tween_property(bottom_teeth, "position", Vector2 (0,-19), 0.15)
-		#tweenT.tween_property(top_teeth, "position", Vector2 (0,-y_cord), 0.15)
 		tweenB.tween_property(bottom_teeth, "position", Vector2 (0,y_cord), 0.15)
 		if teeth_count == 5:
 			emit_signal("peri_start")
-		await get_tree().create_timer(0.3)
+		await get_tree().create_timer(0.4).timeout
 		teeth_moving = false
 
 func _on_esoph_body_exited(body: Node2D) -> void:
@@ -119,7 +115,6 @@ func peristalsis():
 		peri_ready = true
 
 func _on_esophagus_body_entered(body: Node2D) -> void:
-	print(body.get_groups())
 	if body.is_in_group("bit"):
 		bit_count += 1
 
@@ -130,7 +125,6 @@ func _on_esophagus_body_exited(body: Node2D) -> void:
 
 func force_entered(body: Node2D, area : Area2D):
 	if body.is_in_group("bit"):
-		print(area.get_meta("force_loc"))
 		body.update_force(area.get_meta("force_loc"))
 	
 func force_exited(body: Node2D, area : Area2D):
@@ -146,7 +140,7 @@ func _on_stomach_exit_body_exited(body: Node2D) -> void:
 		body.update_force("none")
 		body.in_intestine = true
 		body.gravity_scale = 0
-
+		body.linear_velocity = Vector2.ZERO
 
 func _on_small_intestine_exit_body_entered(body: Node2D) -> void:
 	if body.is_in_group("bit"):

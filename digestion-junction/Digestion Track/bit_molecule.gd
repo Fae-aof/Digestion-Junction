@@ -9,7 +9,7 @@ extends RigidBody2D
 #@onready var large_path: Path2D = $"../../Intesetine Peri Parent2/Path2D2"
 
 #small intestine
-var force_SI = 5
+var force_SI = 10
 var look_forward = 5
 var in_intestine = false
 var path_2d

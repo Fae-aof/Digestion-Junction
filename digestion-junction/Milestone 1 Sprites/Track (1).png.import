@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckwbalpgfawg0"
-path="res://.godot/imported/Untitled_Artwork (21).png-ad38ed1b78d58f3557fc57d7e4f49f60.ctex"
+uid="uid://bnsuxuy8g1inc"
+path="res://.godot/imported/Track (1).png-0310fd0a98752b31f85af4492c64016c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Milestone 1 Sprites/Untitled_Artwork (21).png"
-dest_files=["res://.godot/imported/Untitled_Artwork (21).png-ad38ed1b78d58f3557fc57d7e4f49f60.ctex"]
+source_file="res://Milestone 1 Sprites/Track (1).png"
+dest_files=["res://.godot/imported/Track (1).png-0310fd0a98752b31f85af4492c64016c.ctex"]
 
 [params]
 

@@ -63,9 +63,11 @@ func _process(delta: float) -> void:
 		peri_ongoing = false
 	
 func _ready() -> void:
+	
 	labels = components.get_children()
 	answers = track.current_ans
 	update_prompt()
+	update_labels()
 	track.connect("peri_start", peri_start)
 
 func update_prompt():
@@ -74,17 +76,20 @@ func update_prompt():
 
 func _on_to_track_pressed() -> void:
 	if at_lab:
-		for i in labels:
-			i.text = ""
-			i.add_theme_color_override("font_color", Color("3c1902"))
-		var count = 0
-		for i in solution_maker.components:
-			labels[count].text = i
-			count += 1
+		update_labels()
 		var tween = create_tween()
 		tween.tween_property(camera, "global_position", camera.global_position + Vector2(1280, 0), 0.4)
 		at_lab = false
 	
+func update_labels():
+	for i in labels:
+		i.text = ""
+		i.add_theme_color_override("font_color", Color("3c1902"))
+	var count = 0
+	for i in solution_maker.components:
+		labels[count].text = i
+		count += 1
+
 func _on_to_lab_pressed() -> void:
 	if !at_lab:
 		var tween = create_tween()
