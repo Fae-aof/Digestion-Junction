@@ -15,7 +15,7 @@ How to Play (solution identification):
 - Press the check button to check if your answer is correct!
 - Click on the top left guide button for all the information
 
-How to Play (digestion track, WIP):
+How to Play (digestion track):
 - Click on the arrows on the bottom to swap between the solution lab and digestion track.
 - In the lab, mix the solutions that are required based on the information given, then press pour
 - Whenever you complete a task, the instructions will change to let you know what to do next. Click the guide icon in the lab if you don't know what the solutions do.
