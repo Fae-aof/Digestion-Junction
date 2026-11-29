@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dt11t02dlt8ws" path="res://Solution Making/solution_maker.tscn" id="1_6exo4"]
 [ext_resource type="Script" uid="uid://ce82m4g6pa35i" path="res://Digestion Track/track_level.gd" id="1_vb88u"]
+[ext_resource type="Resource" uid="uid://bnpoc32ik2mby" path="res://Digestion Track/Resources/track_info.tres" id="2_j0l6e"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="2_vb88u"]
 [ext_resource type="Texture2D" uid="uid://c50uifinx3jke" path="res://Milestone 1 Sprites/guide (1).png" id="3_0mwfd"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="3_uqpas"]
@@ -50,6 +51,7 @@ texture_margin_bottom = 35.0
 layer = 2
 follow_viewport_enabled = true
 script = ExtResource("1_vb88u")
+track_resource = ExtResource("2_j0l6e")
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("1_6exo4")]
 follow_viewport_enabled = true
@@ -423,12 +425,6 @@ position = Vector2(527, 212)
 [node name="Marker2D2" type="Marker2D" parent="Game Panel" unique_id=1642215591]
 position = Vector2(33, 35)
 
-[node name="Testing" type="Button" parent="." unique_id=940215071 groups=["movable"]]
-offset_left = 1545.0
-offset_top = 558.0
-offset_right = 1669.0
-offset_bottom = 649.0
-
 [connection signal="pressed" from="Solution Maker/Guide Button" to="." method="_on_guide_button_pressed"]
 [connection signal="pressed" from="Solution Maker/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="To Track" to="." method="_on_to_track_pressed"]
@@ -438,6 +434,5 @@ offset_bottom = 649.0
 [connection signal="pressed" from="Push" to="Push" method="_on_pressed"]
 [connection signal="pressed" from="Answers2/Pour Solution" to="." method="_on_pour_solution_pressed"]
 [connection signal="pressed" from="Game Panel/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Testing" to="." method="_on_testing_pressed"]
 
 [editable path="Track Spot/Track Spawner"]

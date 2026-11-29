@@ -131,9 +131,6 @@ func force_exited(body: Node2D, area : Area2D):
 	if body.is_in_group("bit"):
 		body.update_force("none")
 
-func testing():
-	intestine_peri = true
-
 
 func _on_stomach_exit_body_exited(body: Node2D) -> void:
 	if body.is_in_group("bit"):

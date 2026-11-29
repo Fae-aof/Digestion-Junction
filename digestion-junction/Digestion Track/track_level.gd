@@ -30,13 +30,9 @@ var done_count = 0
 var not_moving = true
 
 var sections = 0
-var titles = ["Mix the correct solutions:", "Bite the food:", 
-			"Push the food down the gullet:", "Mix the correct solutions:", "Push molecules and mix the solution:", "You Win!"]
-var guide = ["The mouth produces saliva that destroys bacteria, breaks down starch and softens food.", "Press the down arrow key to break the molecules into smaller pieces.",
-			"Click the yellow ball to activate peristalsis, movement that pushes the food down the gullet.",
-			"The stomach produces acid that lowers the pH, pepsin, rennin and mucus.",
-			"Use the ball to push molecules into the small intestine. The small intestine breaks down lactose, maltose, fats and proteins.",
-			"Congradtulations! You completed Digestion Junction!"]
+@export var track_resource : track_list
+var titles 
+var guide 
 
 #Peristalsis
 var peri_startable = false
@@ -63,16 +59,18 @@ func _process(delta: float) -> void:
 		peri_ongoing = false
 	
 func _ready() -> void:
-	
+	titles = track_resource.goal_titles
+	guide = track_resource.goal_desc
 	labels = components.get_children()
 	answers = track.current_ans
+	sections += 1
 	update_prompt()
 	update_labels()
 	track.connect("peri_start", peri_start)
 
 func update_prompt():
-	prompt_title.text = titles.pop_front()
-	prompt_desc.text = guide.pop_front()
+	prompt_title.text = titles[sections]
+	prompt_desc.text = guide[sections]
 
 func _on_to_track_pressed() -> void:
 	if at_lab:
@@ -97,9 +95,7 @@ func _on_to_lab_pressed() -> void:
 		at_lab = true
 
 func _on_pour_solution_pressed() -> void:
-	track.area_complete()
-	sections += 1
-	update_prompt()
+	success()
 	var incorrect = solution_maker.components.duplicate()
 	for i in solution_maker.components:
 		if answers.has(i):
@@ -113,13 +109,15 @@ func _on_pour_solution_pressed() -> void:
 		else:
 			i.add_theme_color_override("font_color", Color("8b0000"))
 	if done_count == answers.size() and incorrect == []:
-		track.area_complete()
-		sections += 1
-		update_prompt()
+		success()
 		answers = track.current_ans
 		correct = []
 		done_count = 0
 	
+func success():
+	track.area_complete()
+	sections += 1
+	update_prompt()
 
 func add_solution(components : Array):
 	var new_solution = mixed_scene.instantiate()
@@ -156,6 +154,7 @@ func _on_down_pressed() -> void:
 
 
 func peri_start():
+	sections += 1
 	update_prompt()
 	peri_startable = true
 
@@ -173,7 +172,3 @@ func _on_button_pressed() -> void:
 	peri_ongoing = true
 	button.global_position = Vector2(randf_range(but_mark.global_position.x, but_mark2.global_position.x), randf_range(but_mark.global_position.y, but_mark2.global_position.y))
 	track.decay = 1.5
-
-
-func _on_testing_pressed() -> void:
-	track.testing()
