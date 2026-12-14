@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ccpivivdiaipf"]
+
+[ext_resource type="Texture2D" uid="uid://bh367n4pc8vo6" path="res://Milestone 1 Sprites/Pause.png" id="1_gmx28"]
+[ext_resource type="Script" uid="uid://cbqu51w27p0i7" path="res://UI and Menus/main_ui.gd" id="1_xbrai"]
+[ext_resource type="FontFile" uid="uid://vr40trl6tfco" path="res://Fonts/CookedSans-Regular.otf" id="3_fmbar"]
+[ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="4_gmcui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
+bg_color = Color(0.12, 0.12, 0.12, 0.8352941)
+
+[node name="Main UI" type="CanvasLayer" unique_id=863827586]
+layer = 10
+script = ExtResource("1_xbrai")
+
+[node name="Pause" type="Button" parent="." unique_id=982640563]
+offset_left = 1189.0
+offset_right = 1293.0
+offset_bottom = 72.0
+icon = ExtResource("1_gmx28")
+flat = true
+
+[node name="Pause Panel" type="Panel" parent="." unique_id=434660700]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1vivr")
+
+[node name="Buttons" type="VBoxContainer" parent="Pause Panel" unique_id=1078566247]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -129.0
+offset_right = 284.5
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 44
+
+[node name="Resume" type="Button" parent="Pause Panel/Buttons" unique_id=1365094588]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_fmbar")
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = ExtResource("4_gmcui")
+text = "Resume"
+
+[node name="Main Menu" type="Button" parent="Pause Panel/Buttons" unique_id=1791682754]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_fmbar")
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = ExtResource("4_gmcui")
+text = "Main Menu"
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Pause Panel/Buttons/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause Panel/Buttons/Main Menu" to="." method="_on_main_menu_pressed"]

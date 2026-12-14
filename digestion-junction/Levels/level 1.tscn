@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://1t8bu42w3jd2" path="res://Sprites/orange flask.png" id="16_104fb"]
 [ext_resource type="Texture2D" uid="uid://dyk774vcohaua" path="res://Sprites/Screenshot 2026-11-29 101916.png" id="17_104fb"]
 [ext_resource type="Texture2D" uid="uid://bst06dmdi0dau" path="res://Sprites/Screenshot 2026-11-29 102106.png" id="18_m8set"]
+[ext_resource type="PackedScene" uid="uid://ccpivivdiaipf" path="res://UI and Menus/main_ui.tscn" id="19_dwgkd"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_01go3"]
 content_margin_left = 0.0
@@ -42,10 +43,12 @@ protease breaks down protein
 lipase breaks down fats"])
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("1_p48sa")]
+level = 1
 level_scene = "res://Levels/level 2.tscn"
 solutions_list = ExtResource("2_a63mx")
 sprites_list = ExtResource("3_540j4")
 flask_count = 3
+cheats = true
 disable_pH = true
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
@@ -237,6 +240,8 @@ texture = ExtResource("17_104fb")
 position = Vector2(498.00006, 468.00003)
 scale = Vector2(0.6506849, 0.65068495)
 texture = ExtResource("18_m8set")
+
+[node name="Main UI" parent="." unique_id=863827586 instance=ExtResource("19_dwgkd")]
 
 [connection signal="pressed" from="Forward" to="." method="_on_forward_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

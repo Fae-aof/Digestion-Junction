@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_solutions_pressed() -> void:
-	get_tree().change_scene_to_file("res://Levels/level 1.tscn")
+	get_tree().change_scene_to_file("res://Levels/Lab Level Menu.tscn")
 
 func _on_track_pressed() -> void:
 	get_tree().change_scene_to_file("res://Digestion Track/track_level.tscn")

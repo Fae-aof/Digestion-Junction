@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Globals="*uid://t7d7xye24l7u"
+GameManager="*uid://j8btryghmboj"
 
 [display]
 

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://deprtkph854di"]
+
+[ext_resource type="Script" uid="uid://hs5yyn635t1i" path="res://Levels/lab_level_menu.gd" id="1_ekd0u"]
+[ext_resource type="Texture2D" uid="uid://dycl0sowdorj7" path="res://Sprites/Screen Frame Thinner.png" id="2_2ybhd"]
+[ext_resource type="FontFile" uid="uid://vr40trl6tfco" path="res://Fonts/CookedSans-Regular.otf" id="3_imq0b"]
+[ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="4_f0lq3"]
+[ext_resource type="Script" uid="uid://bhr8mpovvlsiy" path="res://Levels/level_button.gd" id="5_x2ag0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mougn"]
+bg_color = Color(0.92, 0.7777067, 0.62560004, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybt5h"]
+texture = ExtResource("2_2ybhd")
+texture_margin_left = 35.0
+texture_margin_top = 35.0
+texture_margin_right = 35.0
+texture_margin_bottom = 35.0
+
+[node name="Level Select" type="CanvasLayer" unique_id=333958358]
+script = ExtResource("1_ekd0u")
+
+[node name="Back" type="Panel" parent="." unique_id=1837228720]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mougn")
+
+[node name="Frame" type="Panel" parent="." unique_id=1629148628]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ybt5h")
+
+[node name="Label" type="Label" parent="." unique_id=1083610118]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -591.0
+offset_top = -307.0
+offset_right = 602.0
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_imq0b")
+theme_override_font_sizes/font_size = 67
+text = "Select a Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level Parent" type="GridContainer" parent="." unique_id=1857006196]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -489.0
+offset_top = -102.0
+offset_right = 493.0
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 191
+theme_override_constants/v_separation = 73
+columns = 3
+
+[node name="Level1" type="Button" parent="Level Parent" unique_id=1196970384]
+custom_minimum_size = Vector2(200, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_imq0b")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("4_f0lq3")
+text = "1"
+script = ExtResource("5_x2ag0")
+
+[node name="Level2" type="Button" parent="Level Parent" unique_id=2019283985]
+custom_minimum_size = Vector2(200, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_imq0b")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("4_f0lq3")
+text = "1"
+script = ExtResource("5_x2ag0")
+
+[node name="Level3" type="Button" parent="Level Parent" unique_id=899407582]
+custom_minimum_size = Vector2(200, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_imq0b")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("4_f0lq3")
+text = "1"
+script = ExtResource("5_x2ag0")
+
+[node name="Level4" type="Button" parent="Level Parent" unique_id=913817249]
+custom_minimum_size = Vector2(200, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_imq0b")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("4_f0lq3")
+text = "1"
+script = ExtResource("5_x2ag0")
+
+[node name="Level5" type="Button" parent="Level Parent" unique_id=1989267234]
+custom_minimum_size = Vector2(200, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_fonts/font = ExtResource("3_imq0b")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("4_f0lq3")
+text = "1"
+script = ExtResource("5_x2ag0")
+
+[connection signal="pressed" from="Level Parent/Level1" to="Level Parent/Level1" method="_on_pressed"]
+[connection signal="pressed" from="Level Parent/Level2" to="Level Parent/Level2" method="_on_pressed"]
+[connection signal="pressed" from="Level Parent/Level3" to="Level Parent/Level3" method="_on_pressed"]
+[connection signal="pressed" from="Level Parent/Level4" to="Level Parent/Level4" method="_on_pressed"]
+[connection signal="pressed" from="Level Parent/Level5" to="Level Parent/Level5" method="_on_pressed"]

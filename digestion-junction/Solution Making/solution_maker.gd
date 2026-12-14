@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@export var level : int
+
 @onready var solution = preload("res://Solution Making/solution.tscn")
 @onready var spawner: Node2D = $Spawner
 @onready var solution_marker: Marker2D = $"Solution Marker"
@@ -121,6 +123,7 @@ func _on_check_pressed() -> void:
 		all_check.append(i.correct)
 	if !all_check.has(false):
 		next_level.show()
+		GameManager.lab_levels[level + 1] = true
 
 
 func _on_next_level_pressed() -> void:

@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dte0y7biwrxkh" path="res://Sprites/Molecules/mol_protein.png" id="13_pbgmx"]
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="14_6f1kt"]
 [ext_resource type="Texture2D" uid="uid://dj21tvj7oexi1" path="res://Sprites/Molecules/mol_maltose.png" id="15_tkprm"]
+[ext_resource type="PackedScene" uid="uid://ccpivivdiaipf" path="res://UI and Menus/main_ui.tscn" id="16_kehvb"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kgwih"]
 content_margin_left = 0.0
@@ -205,6 +206,8 @@ offset_bottom = 337.0
 theme_override_colors/font_color = Color(0.23529412, 0.101960786, 0.007843138, 1)
 theme_override_font_sizes/font_size = 30
 text = "Mix water with mucin to make molecules break down faster"
+
+[node name="Main UI" parent="." unique_id=863827586 instance=ExtResource("16_kehvb")]
 
 [connection signal="pressed" from="Forward" to="." method="_on_forward_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
