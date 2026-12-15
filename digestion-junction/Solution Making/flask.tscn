@@ -13,8 +13,6 @@ layout_mode = 3
 anchors_preset = 0
 scale = Vector2(0.8657316, 0.8657316)
 script = ExtResource("1_xwkdq")
-solution = null
-colour = null
 
 [node name="Button" type="Button" parent="." unique_id=1036176505]
 layout_mode = 1

@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dte0y7biwrxkh" path="res://Sprites/Molecules/mol_protein.png" id="13_31mj1"]
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="14_uhtjc"]
 [ext_resource type="Texture2D" uid="uid://dj21tvj7oexi1" path="res://Sprites/Molecules/mol_maltose.png" id="15_tdh42"]
+[ext_resource type="PackedScene" uid="uid://ccpivivdiaipf" path="res://UI and Menus/main_ui.tscn" id="16_8c6t6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lo6iq"]
 content_margin_left = 0.0
@@ -34,6 +35,7 @@ texts = Array[String](["Bacteria is everywhere but we can use lysozyme to get ri
 But theres a type of protease called pepsin that only breaks them down into polypeptides."])
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("2_5tncv")]
+level = 4
 level_scene = "res://Levels/level 5.tscn"
 solutions_list = ExtResource("3_k2mch")
 sprites_list = ExtResource("4_6mypk")
@@ -232,6 +234,8 @@ offset_bottom = 505.0
 theme_override_colors/font_color = Color(0.23529412, 0.101960786, 0.007843138, 1)
 theme_override_font_sizes/font_size = 30
 text = "bile breaks fats into smaller globules, lysozyme removes bacteria"
+
+[node name="Main UI" parent="." unique_id=863827586 instance=ExtResource("16_8c6t6")]
 
 [connection signal="pressed" from="Forward" to="." method="_on_forward_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

@@ -48,7 +48,6 @@ level_scene = "res://Levels/level 2.tscn"
 solutions_list = ExtResource("2_a63mx")
 sprites_list = ExtResource("3_540j4")
 flask_count = 3
-cheats = true
 disable_pH = true
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
@@ -190,6 +189,7 @@ scale = Vector2(0.59999937, 0.59999937)
 texture = ExtResource("14_atwgk")
 
 [node name="Tutorial" parent="." unique_id=1658313224 instance=ExtResource("15_atwgk")]
+visible = false
 
 [node name="Label" type="Label" parent="Tutorial" unique_id=2063604856]
 anchors_preset = 5

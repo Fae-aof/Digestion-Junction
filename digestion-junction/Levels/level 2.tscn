@@ -38,6 +38,7 @@ protease breaks down protein
 lipase breaks down fats"])
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("1_p48sa")]
+level = 2
 level_scene = "res://Levels/level 3.tscn"
 solutions_list = ExtResource("3_1bp41")
 sprites_list = ExtResource("4_bu6x3")

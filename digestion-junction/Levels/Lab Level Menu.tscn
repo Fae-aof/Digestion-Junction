@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://vr40trl6tfco" path="res://Fonts/CookedSans-Regular.otf" id="3_imq0b"]
 [ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="4_f0lq3"]
 [ext_resource type="Script" uid="uid://bhr8mpovvlsiy" path="res://Levels/level_button.gd" id="5_x2ag0"]
+[ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="6_qjub7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mougn"]
 bg_color = Color(0.92, 0.7777067, 0.62560004, 1)
@@ -19,7 +20,7 @@ texture_margin_bottom = 35.0
 [node name="Level Select" type="CanvasLayer" unique_id=333958358]
 script = ExtResource("1_ekd0u")
 
-[node name="Back" type="Panel" parent="." unique_id=1837228720]
+[node name="Back Panel" type="Panel" parent="." unique_id=1837228720]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -120,8 +121,32 @@ theme_override_styles/normal = ExtResource("4_f0lq3")
 text = "1"
 script = ExtResource("5_x2ag0")
 
+[node name="Back" type="Button" parent="." unique_id=347267890]
+offset_left = 27.0
+offset_top = 27.0
+offset_right = 209.0
+offset_bottom = 149.0
+scale = Vector2(0.73, 0.73)
+icon = ExtResource("6_qjub7")
+flat = true
+
+[node name="Score Label" type="Label" parent="." unique_id=1997895294]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -233.0
+offset_top = 40.0
+offset_right = -44.0
+offset_bottom = 107.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_font_sizes/font_size = 36
+text = "Score:"
+horizontal_alignment = 2
+
 [connection signal="pressed" from="Level Parent/Level1" to="Level Parent/Level1" method="_on_pressed"]
 [connection signal="pressed" from="Level Parent/Level2" to="Level Parent/Level2" method="_on_pressed"]
 [connection signal="pressed" from="Level Parent/Level3" to="Level Parent/Level3" method="_on_pressed"]
 [connection signal="pressed" from="Level Parent/Level4" to="Level Parent/Level4" method="_on_pressed"]
 [connection signal="pressed" from="Level Parent/Level5" to="Level Parent/Level5" method="_on_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

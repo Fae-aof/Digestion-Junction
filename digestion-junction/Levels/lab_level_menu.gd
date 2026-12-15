@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var level_parent: GridContainer = $"Level Parent"
+@onready var score_label: Label = $"Score Label"
 
 func _ready() -> void:
 	var level = 1
@@ -9,3 +10,8 @@ func _ready() -> void:
 		i.text = str(level)
 		i.disabled = !GameManager.lab_levels[level]
 		level += 1
+	score_label.text = "Score: " + str(GameManager.score)
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://Levels/Start Menu.tscn")

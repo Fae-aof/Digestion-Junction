@@ -1,6 +1,10 @@
 extends CanvasLayer
 
 @export var level : int
+@onready var score_label: Label = $"Score Label"
+var score = 0
+var mistakes = 0
+
 
 @onready var solution = preload("res://Solution Making/solution.tscn")
 @onready var spawner: Node2D = $Spawner
@@ -117,14 +121,26 @@ func _on_p_h_button_pressed() -> void:
 	
 
 func _on_check_pressed() -> void:
+	var new_score = 0
 	var all_check = []
 	for i in flasks:
 		i.check()
 		all_check.append(i.correct)
+		if i.correct:
+			new_score += 100
+		elif i.incorrect:
+			mistakes += 1
+	score = new_score - mistakes * 15
+	score_label.text = "Score: " + str(score)
 	if !all_check.has(false):
 		next_level.show()
-		GameManager.lab_levels[level + 1] = true
-
+		if GameManager.lab_levels[level + 1]:
+			GameManager.score += roundi(score * 0.1)
+		else:
+			GameManager.score += score
+		if level + 1 < GameManager.lab_levels.size():
+			GameManager.lab_levels[level + 1] = true
+		
 
 func _on_next_level_pressed() -> void:
 	get_tree().change_scene_to_file(level_scene)

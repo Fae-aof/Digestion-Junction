@@ -1,6 +1,7 @@
 extends Node
 
 var lab_levels = [null, true]
+var score = 0
 
 func _ready() -> void:
 	for i in 4:

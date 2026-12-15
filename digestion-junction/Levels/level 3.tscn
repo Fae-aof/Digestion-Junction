@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dte0y7biwrxkh" path="res://Sprites/Molecules/mol_protein.png" id="13_j0jus"]
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="14_8h03s"]
 [ext_resource type="Texture2D" uid="uid://dj21tvj7oexi1" path="res://Sprites/Molecules/mol_maltose.png" id="15_c34nd"]
+[ext_resource type="PackedScene" uid="uid://ccpivivdiaipf" path="res://UI and Menus/main_ui.tscn" id="16_3sjvu"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1d4c7"]
 content_margin_left = 0.0
@@ -35,11 +36,11 @@ They aren't enzymes, they are a base and acid respectively. ", "You see the oran
 amylase, protease, lipase, maltase, mucin, sodium hydrogen carbonate and hydrochloric acid"])
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("2_0lwa1")]
+level = 3
 level_scene = "res://Levels/level 4.tscn"
 solutions_list = ExtResource("3_2bfy5")
 sprites_list = ExtResource("4_0lwa1")
 flask_count = 7
-cheats = true
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
 offset_left = 103.0
@@ -223,6 +224,8 @@ offset_bottom = 452.0
 theme_override_colors/font_color = Color(0.23529412, 0.101960786, 0.007843138, 1)
 theme_override_font_sizes/font_size = 30
 text = "sodium hydrogen carbonate turns the indicator dark green"
+
+[node name="Main UI" parent="." unique_id=863827586 instance=ExtResource("16_3sjvu")]
 
 [connection signal="pressed" from="Forward" to="." method="_on_forward_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
