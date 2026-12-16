@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c55bhp31gqd2n"]
+
+[ext_resource type="Script" uid="uid://qvs1q0djfr5g" path="res://Solution Making/beaker.gd" id="1_tq5dx"]
+[ext_resource type="PackedScene" uid="uid://bkcfulmrtllt3" path="res://Solution Making/container.tscn" id="2_yj083"]
+[ext_resource type="PackedScene" uid="uid://co71wxdgxlkv" path="res://Spawner/spawner.tscn" id="3_26y7a"]
+[ext_resource type="Texture2D" uid="uid://boo3g884e32rl" path="res://Sprites/beaker empty.png" id="4_hvnih"]
+
+[node name="Beaker" type="Node2D" unique_id=1529556177]
+script = ExtResource("1_tq5dx")
+
+[node name="Container" parent="." unique_id=1660461192 instance=ExtResource("2_yj083")]
+position = Vector2(1063, 554)
+
+[node name="Solution Marker" type="Marker2D" parent="." unique_id=740851764]
+position = Vector2(1069, 692)
+
+[node name="Spawner" parent="." unique_id=261790585 instance=ExtResource("3_26y7a")]
+position = Vector2(1056, 309)
+
+[node name="BeakerEmpty" type="Sprite2D" parent="." unique_id=1849695884]
+position = Vector2(1063.0001, 532)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("4_hvnih")

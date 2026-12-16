@@ -5,16 +5,16 @@
 [ext_resource type="FontFile" uid="uid://7plxl34vckcd" path="res://Fonts/Lato-Bold.ttf" id="3_8wuea"]
 [ext_resource type="Resource" uid="uid://ccguvsuuw4vx" path="res://Solution Making/Solution List Resource/flask_sprite_list.tres" id="3_lrdnn"]
 [ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="4_8wuea"]
-[ext_resource type="PackedScene" uid="uid://bkcfulmrtllt3" path="res://Solution Making/container.tscn" id="4_g6usb"]
-[ext_resource type="PackedScene" uid="uid://co71wxdgxlkv" path="res://Spawner/spawner.tscn" id="6_jpax7"]
 [ext_resource type="Script" uid="uid://ce82we7ramni1" path="res://Solution Making/universal_indicator.gd" id="7_8wuea"]
-[ext_resource type="Texture2D" uid="uid://boo3g884e32rl" path="res://Sprites/beaker empty.png" id="8_gw4ai"]
+[ext_resource type="PackedScene" uid="uid://c55bhp31gqd2n" path="res://Solution Making/beaker.tscn" id="8_gkymh"]
 [ext_resource type="Gradient" uid="uid://dyd8mll2054le" path="res://Solution Making/pH Gradient.tres" id="8_hxh3l"]
 [ext_resource type="Texture2D" uid="uid://rdtyvlh05msu" path="res://Sprites/water.png" id="9_gw4ai"]
 [ext_resource type="Texture2D" uid="uid://wvf2fdd0pdlu" path="res://Sprites/shelf.png" id="10_gkymh"]
 [ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="13_o715w"]
 [ext_resource type="Texture2D" uid="uid://dte0y7biwrxkh" path="res://Sprites/Molecules/mol_protein.png" id="14_i3kvv"]
+[ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="14_o715w"]
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="15_2nemw"]
+[ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="15_i3kvv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 0.8980392, 0.75686276, 1)
@@ -95,14 +95,35 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_d2d64")
 flat = true
 
-[node name="Container" parent="." unique_id=1660461192 instance=ExtResource("4_g6usb")]
-position = Vector2(1063, 554)
+[node name="Beaker Parent" type="Node2D" parent="." unique_id=1624576520]
 
-[node name="Solution Marker" type="Marker2D" parent="." unique_id=579162519]
-position = Vector2(1069, 692)
+[node name="Beaker" parent="Beaker Parent" unique_id=1529556177 instance=ExtResource("8_gkymh")]
 
-[node name="Spawner" parent="." unique_id=261790585 instance=ExtResource("6_jpax7")]
-position = Vector2(1056, 309)
+[node name="Beaker2" parent="Beaker Parent" unique_id=319552364 instance=ExtResource("8_gkymh")]
+process_mode = 4
+visible = false
+
+[node name="Beaker3" parent="Beaker Parent" unique_id=1619052445 instance=ExtResource("8_gkymh")]
+process_mode = 4
+visible = false
+
+[node name="PrevBeaker" type="Button" parent="." unique_id=1870611642]
+offset_left = 858.0
+offset_top = 464.0
+offset_right = 1040.0
+offset_bottom = 586.0
+scale = Vector2(0.35, 0.35)
+icon = ExtResource("14_o715w")
+flat = true
+
+[node name="NextBeaker" type="Button" parent="." unique_id=2043793189]
+offset_left = 1212.0
+offset_top = 464.0
+offset_right = 1394.0
+offset_bottom = 586.0
+scale = Vector2(0.35, 0.35)
+icon = ExtResource("15_i3kvv")
+flat = true
 
 [node name="Starch button" type="Button" parent="." unique_id=1074081082]
 anchors_preset = 1
@@ -215,11 +236,6 @@ theme_override_constants/h_separation = 152
 theme_override_constants/v_separation = 180
 columns = 4
 
-[node name="BeakerEmpty" type="Sprite2D" parent="." unique_id=710304786]
-position = Vector2(1063.0001, 532)
-scale = Vector2(0.66, 0.66)
-texture = ExtResource("8_gw4ai")
-
 [node name="Water" type="Button" parent="." unique_id=73514525]
 offset_left = 714.0
 offset_top = 29.0
@@ -305,10 +321,12 @@ texture = ExtResource("15_2nemw")
 [connection signal="pressed" from="Drain" to="." method="_on_drain_pressed"]
 [connection signal="pressed" from="Reset" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="pH button" to="." method="_on_p_h_button_pressed"]
-[connection signal="pressed" from="Starch button" to="Spawner" method="_on_starch_button_pressed"]
-[connection signal="pressed" from="Protein button" to="Spawner" method="_on_protein_button_pressed"]
-[connection signal="pressed" from="Fats button" to="Spawner" method="_on_fats_button_pressed"]
-[connection signal="pressed" from="Bacteria button" to="Spawner" method="_on_bacteria_button_pressed"]
+[connection signal="pressed" from="PrevBeaker" to="." method="_on_prev_beaker_pressed"]
+[connection signal="pressed" from="NextBeaker" to="." method="_on_next_beaker_pressed"]
+[connection signal="pressed" from="Starch button" to="." method="_on_starch_button_pressed"]
+[connection signal="pressed" from="Protein button" to="." method="_on_protein_button_pressed"]
+[connection signal="pressed" from="Fats button" to="." method="_on_fats_button_pressed"]
+[connection signal="pressed" from="Bacteria button" to="." method="_on_bacteria_button_pressed"]
 [connection signal="pressed" from="Check" to="." method="_on_check_pressed"]
 [connection signal="pressed" from="Next Level" to="." method="_on_next_level_pressed"]
 [connection signal="pressed" from="Water" to="." method="_on_water_pressed"]

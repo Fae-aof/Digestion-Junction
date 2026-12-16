@@ -5,10 +5,6 @@ extends CanvasLayer
 var score = 0
 var mistakes = 0
 
-
-@onready var solution = preload("res://Solution Making/solution.tscn")
-@onready var spawner: Node2D = $Spawner
-@onready var solution_marker: Marker2D = $"Solution Marker"
 @onready var flask_parent: GridContainer = $Flasks
 @onready var universal_indicator: Area2D = $"Universal Indicator"
 @onready var pH_button: Button = $"pH button"
@@ -34,13 +30,19 @@ var mistakes = 0
 @onready var bacteria_button: Button = $"Bacteria button"
 
 var flasks
-var components =  []
+
+@onready var beaker_parent: Node2D = $"Beaker Parent"
+var beakers
+var beaker
+var beaker_num = 0
 
 var pH = null
 var pH_solutions_dict = {"hydrochloric acid": 2, "sodium hydrogen carbonate": 8, "water" : 7}
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	beakers = beaker_parent.get_children()
+	beaker = beakers[beaker_num]
+	beaker.show()
 	if disable_milk:
 		milk.hide()
 	if disable_bact:
@@ -68,44 +70,25 @@ func _ready() -> void:
 		if cheats:
 			flask_label.text = solutions_list.names[count]
 		count += 1
-		
 
 func _on_drain_pressed() -> void:
-	var solutions = solution_marker.get_children()
-	for i in solutions:
-		i.empty()
+	beaker.drain()
 	for i in flasks:
 		i.reset()
 	pH = null
-	components = []
-	spawner.mucus_added = false
-
+	beaker.mucus_gone()
 
 func _on_reset_pressed() -> void:
-	var all_molecules = spawner.get_children()
-	for i in all_molecules:
-		i.queue_free()
+	beaker.reset()
 	for i in $Casein.get_children():
 		i.queue_free()
 
 func flask_pressed(solution_name : String, colour : String):
-	add_solution(solution_name, colour)
-	components.append(solution_name)
-	if components.has("water") and components.has("mucin"):
-		var all_molecules = spawner.get_children()
-		spawner.mucus_added = true
-		for i in all_molecules:
-			i.soft = true
+	beaker.add_solution(solution_name, colour)
 	if pH_solutions_dict.has(solution_name):
 		change_pH(pH_solutions_dict[solution_name])
 	elif pH == null:
 		pH = 7
-
-func add_solution(solution_name : String, colour : String):
-	var new_solution = solution.instantiate()
-	solution_marker.add_child(new_solution)
-	new_solution.position = Vector2(0, 0)
-	new_solution.fill_up(solution_name, colour)
 
 func change_pH(added_pH : int):
 	if pH != null:
@@ -118,7 +101,6 @@ func _on_p_h_button_pressed() -> void:
 		universal_indicator.move_down(pH)
 	else:
 		universal_indicator.move()
-	
 
 func _on_check_pressed() -> void:
 	var new_score = 0
@@ -147,27 +129,62 @@ func _on_next_level_pressed() -> void:
 
 
 func _on_water_pressed() -> void:
-	add_solution("water", "7cb8fb48")
-	components.append("water")
-	if components.has("water") and components.has("mucin"):
-		var all_molecules = spawner.get_children()
-		spawner.mucus_added = true
-		for i in all_molecules:
-			i.soft = true
+	beaker.add_solution("water", "7cb8fb48")
 	change_pH(7)
 	
 func _on_milk_pressed() -> void:
-	add_solution("milk", "ffffff70")
-	components.append("milk")
+	beaker.add_solution("milk", "ffffff70")
 	for i in 8:
 		var nutrient = lactose_scene.instantiate()
 		nutrient.global_position = milk_marker.global_position + Vector2(randf_range(-20, 20), randf_range(0, 20))
 		add_child(nutrient)
 		var casein = casein_scene.instantiate()
 		casein.global_position = milk_marker.global_position + Vector2(randf_range(-20, 20), randf_range(0, 20))
-		if spawner.mucus_added == true:
+		if beaker.spawner.mucus_added == true:
 			nutrient.soft = true
 			casein.soft = true
 		add_child(casein)
 		await get_tree().create_timer(0.1).timeout
 	change_pH(7)
+
+func update_flasks():
+	for i in flasks:
+		if beaker.components.has(i.solution):
+			i.button.disabled = true
+		else:
+			i.button.disabled = false
+
+
+func _on_starch_button_pressed() -> void:
+	beaker.spawn_starch()
+
+func _on_protein_button_pressed() -> void:
+	beaker.spawn_protein()
+
+func _on_fats_button_pressed() -> void:
+	beaker.spawn_fats()
+
+func _on_bacteria_button_pressed() -> void:
+	beaker.spawn_bacteria()
+
+func _on_prev_beaker_pressed() -> void:
+	beaker.hide()
+	beaker.process_mode = PROCESS_MODE_DISABLED
+	beaker_num -= 1
+	if beaker_num < 0:
+		beaker_num = beakers.size() - 1
+	beaker = beakers[beaker_num]
+	beaker.process_mode = PROCESS_MODE_INHERIT
+	beaker.show()
+	update_flasks()
+
+func _on_next_beaker_pressed() -> void:
+	beaker.hide()
+	beaker.process_mode = PROCESS_MODE_DISABLED
+	beaker_num += 1
+	if beaker_num >= beakers.size():
+		beaker_num = 0
+	beaker = beakers[beaker_num]
+	beaker.process_mode = PROCESS_MODE_INHERIT
+	beaker.show()
+	update_flasks()
