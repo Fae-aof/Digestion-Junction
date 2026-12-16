@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cawu77v3cvc3t"]
+
+[ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="1_stxbw"]
+
+[node name="Panel" type="Panel" unique_id=1672268019]
+process_mode = 3
+offset_left = 98.0
+offset_top = 115.0
+offset_right = 411.0
+offset_bottom = 246.0
+theme_override_styles/panel = ExtResource("1_stxbw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=971482440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=2109823172]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_font_sizes/font_size = 28
+text = "Click on the dot"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

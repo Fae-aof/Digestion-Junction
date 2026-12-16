@@ -81,7 +81,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		body.gravity_scale = 1
 		body.in_intestine = false
 		body.destroy()
-		score += 1
+		score += 2
 
 func _on_teeth_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("small")):
@@ -102,7 +102,7 @@ func move_teeth():
 
 func _on_esoph_body_exited(body: Node2D) -> void:
 	if body.is_in_group("small"):
-		body.gravity_scale = 0.01
+		body.gravity_scale = 1
 		body.linear_velocity = Vector2.ZERO
 
 func _on_esoph_exit_body_exited(body: Node2D) -> void:

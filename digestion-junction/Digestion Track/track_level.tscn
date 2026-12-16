@@ -20,7 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://ci5311r6qhqwo" path="res://Sprites/Artboard 2.png" id="13_vp72e"]
 [ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="14_4e0s8"]
 [ext_resource type="StyleBox" uid="uid://lj46n5gbr6u1" path="res://Styleboxes/Orange Screen Filled.tres" id="16_uxcu0"]
-[ext_resource type="PackedScene" uid="uid://5g5gm3cjpa1n" path="res://tutorial.tscn" id="21_ptpfu"]
+[ext_resource type="PackedScene" uid="uid://djdu5r70ijjak" path="res://UI and Menus/tutorial_system.tscn" id="21_b0pub"]
+[ext_resource type="PackedScene" uid="uid://cawu77v3cvc3t" path="res://UI and Menus/tutorial_box.tscn" id="22_ogluy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 0.8980392, 0.75686276, 1)
@@ -60,7 +61,6 @@ track_resource = ExtResource("2_j0l6e")
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("1_6exo4")]
 follow_viewport_enabled = true
-cheats = true
 disable_milk = false
 disable_bact = false
 disable_check = true
@@ -443,58 +443,72 @@ position = Vector2(527, 212)
 [node name="Marker2D2" type="Marker2D" parent="Game Panel" unique_id=1642215591]
 position = Vector2(33, 35)
 
-[node name="Tutorial" parent="." unique_id=1658313224 instance=ExtResource("21_ptpfu")]
-layer = 7
-visible = false
+[node name="Tutorial System" parent="." unique_id=664040848 node_paths=PackedStringArray("panels") instance=ExtResource("21_b0pub")]
+layer = 5
 offset = Vector2(1280, 0)
 transform = Transform2D(1, 0, 0, 1, 1280, 0)
 follow_viewport_enabled = true
+panels = [NodePath("Panel"), NodePath("Panel2"), NodePath("Panel3"), NodePath("Panel4")]
 
-[node name="Label" type="Label" parent="Tutorial" unique_id=665459604]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -383.0
-offset_top = 39.0
-offset_right = 389.0
-offset_bottom = 123.0
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("5_uxcu0")
-theme_override_font_sizes/font_size = 48
-text = "Goal: Digest the Food"
+[node name="Panel" parent="Tutorial System" unique_id=1672268019 instance=ExtResource("22_ogluy")]
+offset_left = 29.0
+offset_top = 23.0
+offset_right = 663.0
+offset_bottom = 192.0
+
+[node name="Label" parent="Tutorial System/Panel/MarginContainer" parent_id_path=PackedInt32Array(1672268019, 971482440) index="0" unique_id=2109823172]
+theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
+theme_override_font_sizes/font_size = 28
+text = "Follow the instructions 
+that appear here!"
 horizontal_alignment = 1
-uppercase = true
+vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Tutorial" unique_id=1252021280]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -456.5
-offset_top = 153.0
-offset_right = 462.5
-offset_bottom = 583.0
-grow_horizontal = 2
-theme_override_constants/line_spacing = 14
-theme_override_fonts/font = ExtResource("5_uxcu0")
-theme_override_font_sizes/font_size = 36
-text = "Read the tasks displayed on the top left.
-Move between the lab and digestive track with the arrows.
+[node name="Panel2" parent="Tutorial System" unique_id=135222711 instance=ExtResource("22_ogluy")]
+offset_left = 758.0
+offset_top = 8.0
+offset_right = 1265.0
+offset_bottom = 705.0
 
-Identify what solutions are needed based on the instructions and 
-your knowledge. Mix them together in the lab and click \"Pour Mixture\".
-
-Click the guide icon in the lab to remember the solutions."
+[node name="Label" parent="Tutorial System/Panel2/MarginContainer" parent_id_path=PackedInt32Array(135222711, 971482440) index="0" unique_id=2109823172]
+theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
+theme_override_font_sizes/font_size = 28
+text = "You can see food enter the Digestive Track here."
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="ForwardArrow" type="Sprite2D" parent="Tutorial" unique_id=878320624]
-position = Vector2(1194.0001, 233)
-scale = Vector2(0.6403509, 0.6403509)
-texture = ExtResource("2_vb88u")
+[node name="Panel3" parent="Tutorial System" unique_id=665775784 instance=ExtResource("22_ogluy")]
+offset_left = 194.0
+offset_top = 579.0
+offset_right = 522.0
+offset_bottom = 705.0
 
-[node name="Guide(1)" type="Sprite2D" parent="Tutorial" unique_id=1352935776]
-position = Vector2(1178, 528.99994)
-scale = Vector2(0.21874979, 0.21874979)
-texture = ExtResource("3_0mwfd")
+[node name="Label" parent="Tutorial System/Panel3/MarginContainer" parent_id_path=PackedInt32Array(665775784, 971482440) index="0" unique_id=2109823172]
+theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
+theme_override_font_sizes/font_size = 28
+text = "Tap the arrow to go to the lab"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Tutorial System/Panel3" unique_id=805531192]
+position = Vector2(-101, 79)
+texture = ExtResource("3_uqpas")
+
+[node name="Panel4" parent="Tutorial System" unique_id=186251409 instance=ExtResource("22_ogluy")]
+offset_left = 18.0
+offset_top = 228.0
+offset_right = 652.0
+offset_bottom = 554.0
+
+[node name="Label" parent="Tutorial System/Panel4/MarginContainer" parent_id_path=PackedInt32Array(186251409, 971482440) index="0" unique_id=2109823172]
+theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
+theme_override_font_sizes/font_size = 28
+text = "Identify the mixture of solutions required based on the instructions. Then press pour to find out if it is correct!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [connection signal="pressed" from="Solution Maker/Guide Button" to="." method="_on_guide_button_pressed"]
 [connection signal="pressed" from="Solution Maker/Close" to="." method="_on_close_pressed"]
@@ -507,3 +521,7 @@ texture = ExtResource("3_0mwfd")
 [connection signal="pressed" from="Game Panel/Button" to="." method="_on_button_pressed"]
 
 [editable path="Track Spot/Track Spawner"]
+[editable path="Tutorial System/Panel"]
+[editable path="Tutorial System/Panel2"]
+[editable path="Tutorial System/Panel3"]
+[editable path="Tutorial System/Panel4"]

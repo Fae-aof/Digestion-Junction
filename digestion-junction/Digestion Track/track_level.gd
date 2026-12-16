@@ -66,12 +66,14 @@ func _ready() -> void:
 	locations = track_resource.location
 	labels = components.get_children()
 	answers = track.current_ans
+	track.score -= 150
 	update_prompt()
 	update_labels()
 	track.connect("peri_start", peri_start)
 
 func update_prompt():
 	if sections <= 6:
+		track.score += 150
 		prompt_title.text = titles[sections]
 		prompt_desc.text = guide[sections]
 		track.update_hl(locations[sections])
@@ -100,6 +102,7 @@ func _on_to_lab_pressed() -> void:
 
 func _on_pour_solution_pressed() -> void:
 	var incorrect = solution_maker.components.duplicate()
+	success()
 	for i in solution_maker.components:
 		if answers.has(i):
 			incorrect.erase(i)

@@ -11,6 +11,7 @@ extends Control
 @export var solution : String
 @export var colour : String
 
+var input = ""
 var correct = false
 var incorrect = false
 var past_answer = ""
@@ -25,17 +26,18 @@ func reset():
 	button.disabled = false
 
 func check():
-	if flask_label.text == solution:
+	input = flask_label.text.to_lower()
+	if input == solution:
 		correct = true
 		flask_label.add_theme_stylebox_override("normal", correct_stylebox)
 		flask_label.editable = false
 		checkmark.show()
-	elif flask_label.text != "" and flask_label.text != past_answer :
+	elif input != "" and input != past_answer :
 		incorrect = true
 		flask_label.add_theme_stylebox_override("normal", incorrect_flash_stylebox)
 		await get_tree().create_timer(0.3).timeout
 		flask_label.add_theme_stylebox_override("normal", incorrect_stylebox)
-		past_answer = flask_label.text 
+		past_answer = input
 	else: 
 		incorrect = false
 		flask_label.add_theme_stylebox_override("normal", incorrect_flash_stylebox)
