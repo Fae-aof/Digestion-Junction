@@ -122,15 +122,15 @@ shape = SubResource("RectangleShape2D_8vrlf")
 position = Vector2(207, -430)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Esoph" unique_id=1982887281]
-position = Vector2(-8, 3)
+position = Vector2(-218, 3)
 shape = SubResource("RectangleShape2D_v5gy4")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Esoph" unique_id=676437331]
-position = Vector2(-8, 111)
+position = Vector2(-218, 111)
 shape = SubResource("RectangleShape2D_v5gy4")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Esoph" unique_id=1274592634]
-position = Vector2(-8, 213)
+position = Vector2(-218, 213)
 shape = SubResource("RectangleShape2D_v5gy4")
 
 [node name="Esoph_exit" type="Area2D" parent="." unique_id=554008399]

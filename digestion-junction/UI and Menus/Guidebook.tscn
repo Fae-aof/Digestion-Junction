@@ -1,138 +1,45 @@
 [gd_scene format=3 uid="uid://bb2eh4ypf5f5l"]
 
 [ext_resource type="Script" uid="uid://kx4nxgyq024p" path="res://UI and Menus/guidebook.gd" id="1_0bryh"]
-[ext_resource type="Texture2D" uid="uid://dh0r7jqni2sia" path="res://Milestone 1 Sprites/book png.png" id="1_ohbhj"]
-[ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="3_4nulg"]
-[ext_resource type="Texture2D" uid="uid://dj21tvj7oexi1" path="res://Sprites/Molecules/mol_maltose.png" id="4_y6u1j"]
-[ext_resource type="Texture2D" uid="uid://b1dqfaepvve55" path="res://Sprites/Molecules/mol_glucose.png" id="5_icdg0"]
-[ext_resource type="Texture2D" uid="uid://dte0y7biwrxkh" path="res://Sprites/Molecules/mol_protein.png" id="6_7u8j8"]
-[ext_resource type="Texture2D" uid="uid://cu041pmut40ej" path="res://Sprites/Molecules/mol_polypeptide.png" id="7_c75tp"]
-[ext_resource type="Texture2D" uid="uid://uby4nkvhi70a" path="res://Sprites/Molecules/mol_amino acid.png" id="8_832si"]
-[ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="9_icdg0"]
-[ext_resource type="Texture2D" uid="uid://fcvxkf0f111k" path="res://Sprites/Molecules/mol_lipids.png" id="10_7u8j8"]
+[ext_resource type="StyleBox" uid="uid://04cl58bvro7k" path="res://Styleboxes/Darken Grey.tres" id="2_832si"]
+[ext_resource type="Texture2D" uid="uid://dkte0hipenmu3" path="res://Sprites/GuideBook.PNG" id="2_c75tp"]
+[ext_resource type="Texture2D" uid="uid://b6fyby874uy5c" path="res://Sprites/Guide/Page 1.png" id="4_s7vs6"]
+[ext_resource type="Texture2D" uid="uid://bajpk5e2gp211" path="res://Sprites/Guide/Page 2.png" id="5_4nulg"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="11_c75tp"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="12_832si"]
 
 [node name="Guidebook" type="CanvasLayer" unique_id=554511517]
+layer = 6
 script = ExtResource("1_0bryh")
 
+[node name="Panel" type="Panel" parent="." unique_id=992254887]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_832si")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1466863154]
-position = Vector2(640, 360)
-scale = Vector2(0.22, 0.22)
-texture = ExtResource("1_ohbhj")
+position = Vector2(640, 379)
+scale = Vector2(0.666, 0.666)
+texture = ExtResource("2_c75tp")
 
-[node name="Pages Parent" type="Node" parent="." unique_id=18553408]
+[node name="Pages Parent" type="Node2D" parent="." unique_id=201944417]
 
-[node name="Page 1" type="MarginContainer" parent="Pages Parent" unique_id=478020129]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 260.0
-offset_top = 79.0
-offset_right = -261.0
-offset_bottom = -74.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Pages Parent/Page 1" unique_id=821209741]
-position = Vector2(178, 134)
-texture = ExtResource("3_4nulg")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Pages Parent/Page 1" unique_id=1636968123]
-position = Vector2(178, 276)
-texture = ExtResource("4_y6u1j")
-
-[node name="Sprite2D3" type="Sprite2D" parent="Pages Parent/Page 1" unique_id=1422195371]
-position = Vector2(178, 429)
-texture = ExtResource("5_icdg0")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Pages Parent/Page 1" unique_id=742302266]
-position = Vector2(574, 134)
-texture = ExtResource("6_7u8j8")
-
-[node name="Sprite2D5" type="Sprite2D" parent="Pages Parent/Page 1" unique_id=1772166201]
-position = Vector2(574, 276)
-texture = ExtResource("7_c75tp")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Pages Parent/Page 1" unique_id=653576138]
-position = Vector2(574, 429)
-texture = ExtResource("8_832si")
-
-[node name="Page 2" type="MarginContainer" parent="Pages Parent" unique_id=1490107213]
+[node name="Page 1" type="Sprite2D" parent="Pages Parent" unique_id=1353537392]
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 260.0
-offset_top = 79.0
-offset_right = -261.0
-offset_bottom = -74.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+position = Vector2(0, 23)
+scale = Vector2(0.666, 0.666)
+texture = ExtResource("4_s7vs6")
+centered = false
 
-[node name="Sprite2D" type="Sprite2D" parent="Pages Parent/Page 2" unique_id=1156741823]
-position = Vector2(178, 134)
-texture = ExtResource("9_icdg0")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Pages Parent/Page 2" unique_id=202638907]
-position = Vector2(178, 276)
-texture = ExtResource("10_7u8j8")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Pages Parent/Page 2" unique_id=1293513305]
-position = Vector2(574, 134)
-texture = ExtResource("4_y6u1j")
-
-[node name="Sprite2D5" type="Sprite2D" parent="Pages Parent/Page 2" unique_id=521378073]
-position = Vector2(488, 343)
-texture = ExtResource("3_4nulg")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Pages Parent/Page 2" unique_id=1247871822]
-position = Vector2(672, 348)
-texture = ExtResource("5_icdg0")
-
-[node name="Page 3" type="MarginContainer" parent="Pages Parent" unique_id=825209127]
+[node name="Page 2" type="Sprite2D" parent="Pages Parent" unique_id=1144910913]
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 260.0
-offset_top = 79.0
-offset_right = -261.0
-offset_bottom = -74.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="Sprite2D" type="Sprite2D" parent="Pages Parent/Page 3" unique_id=176744204]
-position = Vector2(178, 256)
-texture = ExtResource("8_832si")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Pages Parent/Page 3" unique_id=1590398394]
-position = Vector2(178, 398)
-texture = ExtResource("7_c75tp")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Pages Parent/Page 3" unique_id=1239097780]
-position = Vector2(574, 435)
-texture = ExtResource("9_icdg0")
-
-[node name="Sprite2D5" type="Sprite2D" parent="Pages Parent/Page 3" unique_id=1485143216]
-position = Vector2(658, 131)
-texture = ExtResource("3_4nulg")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Pages Parent/Page 3" unique_id=1438594902]
-position = Vector2(486, 131)
-texture = ExtResource("6_7u8j8")
+position = Vector2(0, 23)
+scale = Vector2(0.666, 0.666)
+texture = ExtResource("5_4nulg")
+centered = false
 
 [node name="Back" type="Button" parent="." unique_id=86524234]
 offset_left = 157.0

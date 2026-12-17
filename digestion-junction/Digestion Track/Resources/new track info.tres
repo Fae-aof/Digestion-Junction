@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="track_list" format=3 uid="uid://d0y4phgsen5t7"]
+
+[ext_resource type="Script" uid="uid://byk3mslu6niun" path="res://Digestion Track/Resources/track_list_resource.gd" id="1_yv5rp"]
+
+[resource]
+script = ExtResource("1_yv5rp")
+goal_titles = Array[String](["Create Saliva", "Bite The Food", "Peristalsis ", "Create Gastric Juices", "Create Bile and Pancreatic Juices", "Create Intestinal Juices", "You Win!"])
+location = Array[String](["Mouth", "Mouth", "Esophagus", "Stomach", "Liver", "Small Intestine", "Large Intestine"])
+metadata/_custom_type_script = "uid://byk3mslu6niun"

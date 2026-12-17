@@ -14,8 +14,7 @@ extends CanvasLayer
 
 var at_lab = false
 
-@onready var prompt_title: Label = $"Prompts/MarginContainer/VBoxContainer/Prompt Title"
-@onready var prompt_desc: Label = $"Prompts/MarginContainer/VBoxContainer/Prompt Desc"
+@onready var prompt_title: Label = $"Prompts/MarginContainer/Prompt Title"
 var labels
 
 @onready var push: Button = $Push
@@ -44,8 +43,8 @@ var peri_ongoing = false
 @onready var game_panel: Panel = $"Game Panel"
 
 #guide
-@onready var guide_panel: MarginContainer = $"Solution Maker/MarginContainer"
-@onready var close: Button = $"Solution Maker/Close"
+@onready var guidebook: CanvasLayer = $"Solution Maker/Guidebook"
+@onready var close: Button = $"Solution Maker/Guidebook/Close"
 
 
 func _process(delta: float) -> void:
@@ -75,7 +74,6 @@ func update_prompt():
 	if sections <= 6:
 		track.score += 150
 		prompt_title.text = titles[sections]
-		prompt_desc.text = guide[sections]
 		track.update_hl(locations[sections])
 
 func _on_to_track_pressed() -> void:
@@ -90,7 +88,7 @@ func update_labels():
 		i.text = ""
 		i.add_theme_color_override("font_color", Color("3c1902"))
 	var count = 0
-	for i in solution_maker.components:
+	for i in solution_maker.beaker.components:
 		labels[count].text = i
 		count += 1
 
@@ -101,9 +99,9 @@ func _on_to_lab_pressed() -> void:
 		at_lab = true
 
 func _on_pour_solution_pressed() -> void:
-	var incorrect = solution_maker.components.duplicate()
+	var incorrect = solution_maker.beaker.components.duplicate()
 	success()
-	for i in solution_maker.components:
+	for i in solution_maker.beaker.components:
 		if answers.has(i):
 			incorrect.erase(i)
 			if !correct.has(i):
@@ -166,11 +164,11 @@ func peri_start():
 
 
 func _on_guide_button_pressed() -> void:
-	guide_panel.show()
+	guidebook.show()
 	close.show()
 
 func _on_close_pressed() -> void:
-	guide_panel.hide()
+	guidebook.hide()
 	close.hide()
 
 

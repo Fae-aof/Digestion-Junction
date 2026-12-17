@@ -10,3 +10,4 @@ func _ready() -> void:
 
 #list of canvas layers
 # layer 7 - Tutorial system
+# layer 6 - guidebook

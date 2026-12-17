@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://ce82m4g6pa35i" path="res://Digestion Track/track_level.gd" id="1_vb88u"]
 [ext_resource type="Resource" uid="uid://bnpoc32ik2mby" path="res://Digestion Track/Resources/track_info.tres" id="2_j0l6e"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="2_vb88u"]
-[ext_resource type="Texture2D" uid="uid://c50uifinx3jke" path="res://Milestone 1 Sprites/guide (1).png" id="3_0mwfd"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="3_uqpas"]
+[ext_resource type="Texture2D" uid="uid://c8v6oy2qjhxm2" path="res://Sprites/Book Icon.PNG" id="4_b0pub"]
 [ext_resource type="PackedScene" uid="uid://o38257nrejgb" path="res://Levels/full guide.tscn" id="4_j0l6e"]
+[ext_resource type="PackedScene" uid="uid://bb2eh4ypf5f5l" path="res://UI and Menus/Guidebook.tscn" id="5_ogluy"]
 [ext_resource type="FontFile" uid="uid://7plxl34vckcd" path="res://Fonts/Lato-Bold.ttf" id="5_uxcu0"]
 [ext_resource type="PackedScene" uid="uid://fm5xdxl86qsr" path="res://Digestion Track/track.tscn" id="5_x4dda"]
 [ext_resource type="PackedScene" uid="uid://co71wxdgxlkv" path="res://Spawner/spawner.tscn" id="6_44aes"]
@@ -66,26 +67,21 @@ disable_bact = false
 disable_check = true
 
 [node name="Guide Button" type="Button" parent="Solution Maker" unique_id=367151958]
-offset_left = -4.0
-offset_top = 8.000001
-offset_right = 516.0
-offset_bottom = 528.0
-scale = Vector2(0.145, 0.145)
-icon = ExtResource("3_0mwfd")
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 133.0
+offset_bottom = 152.0
+scale = Vector2(0.666, 0.666)
+icon = ExtResource("4_b0pub")
 flat = true
 
-[node name="MarginContainer" parent="Solution Maker" unique_id=485784704 instance=ExtResource("4_j0l6e")]
+[node name="Guidebook" parent="Solution Maker" unique_id=554511517 instance=ExtResource("5_ogluy")]
 visible = false
-offset_left = -4.0
-offset_top = 8.000001
-offset_right = -4.0
-offset_bottom = 8.0
 
-[node name="Close" type="Button" parent="Solution Maker" unique_id=512020759]
-visible = false
-offset_left = 938.0
+[node name="Close" type="Button" parent="Solution Maker/Guidebook" unique_id=512020759]
+offset_left = 492.0
 offset_top = 573.0
-offset_right = 1211.0
+offset_right = 765.0
 offset_bottom = 663.0
 focus_mode = 0
 focus_behavior_recursive = 1
@@ -98,6 +94,13 @@ theme_override_styles/hover = ExtResource("6_ptpfu")
 theme_override_styles/disabled = ExtResource("6_ptpfu")
 theme_override_styles/focus = ExtResource("6_ptpfu")
 text = "Close"
+
+[node name="MarginContainer" parent="Solution Maker" unique_id=485784704 instance=ExtResource("4_j0l6e")]
+visible = false
+offset_left = -4.0
+offset_top = 8.000001
+offset_right = -4.0
+offset_bottom = 8.0
 
 [node name="Panel" type="Panel" parent="." unique_id=1898073826 groups=["movable"]]
 anchors_preset = 15
@@ -184,10 +187,10 @@ theme_override_styles/panel = ExtResource("10_vp72e")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 25.0
+offset_left = 45.0
 offset_top = 23.0
 offset_right = 658.0
-offset_bottom = 193.0
+offset_bottom = 133.0
 grow_horizontal = 0
 theme_override_styles/panel = ExtResource("16_uxcu0")
 
@@ -203,37 +206,29 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Prompts/MarginContainer" unique_id=1819919168]
-layout_mode = 2
-
-[node name="Prompt Title" type="Label" parent="Prompts/MarginContainer/VBoxContainer" unique_id=366704951]
+[node name="Prompt Title" type="Label" parent="Prompts/MarginContainer" unique_id=366704951]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
-
-[node name="Prompt Desc" type="Label" parent="Prompts/MarginContainer/VBoxContainer" unique_id=1544524950]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 1
-autowrap_mode = 2
 
 [node name="Up" type="Button" parent="." unique_id=1498635010 groups=["movable"]]
-offset_left = 2011.3402
-offset_top = 519.0
-offset_right = 2193.3403
-offset_bottom = 641.0
+z_index = 5
+offset_left = 2533.3403
+offset_top = 30.999939
+offset_right = 2715.3403
+offset_bottom = 152.99994
 rotation = 1.5707964
 scale = Vector2(0.485, 0.485)
 icon = ExtResource("3_uqpas")
 flat = true
 
 [node name="Down" type="Button" parent="." unique_id=1200841701 groups=["movable"]]
-offset_left = 2010.17
-offset_top = 612.0
-offset_right = 2192.1702
-offset_bottom = 734.0
+z_index = 5
+offset_left = 2532.1702
+offset_top = 595.00006
+offset_right = 2714.1704
+offset_bottom = 717.00006
 rotation = 1.5707964
 scale = Vector2(0.485, 0.485)
 icon = ExtResource("2_vb88u")
@@ -260,10 +255,10 @@ theme_override_font_sizes/font_size = 36
 text = "Score: "
 
 [node name="Push" type="Button" parent="." unique_id=1504845376 groups=["movable"]]
-offset_left = 1731.0
-offset_top = 552.0
-offset_right = 1839.0
-offset_bottom = 660.0
+offset_left = 1762.0
+offset_top = 575.00006
+offset_right = 1870.0
+offset_bottom = 683.00006
 scale = Vector2(0.73, 0.73)
 pivot_offset = Vector2(52, 56)
 icon = ExtResource("11_hoved")
@@ -292,10 +287,10 @@ horizontal_alignment = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 19.0
-offset_top = 231.0
-offset_right = 652.0
-offset_bottom = 545.0
+offset_left = 43.0
+offset_top = 175.0
+offset_right = 656.0
+offset_bottom = 568.0
 grow_horizontal = 0
 theme_override_styles/panel = ExtResource("16_uxcu0")
 
@@ -445,6 +440,7 @@ position = Vector2(33, 35)
 
 [node name="Tutorial System" parent="." unique_id=664040848 node_paths=PackedStringArray("panels") instance=ExtResource("21_b0pub")]
 layer = 5
+visible = false
 offset = Vector2(1280, 0)
 transform = Transform2D(1, 0, 0, 1, 1280, 0)
 follow_viewport_enabled = true
@@ -458,11 +454,8 @@ offset_bottom = 192.0
 
 [node name="Label" parent="Tutorial System/Panel/MarginContainer" parent_id_path=PackedInt32Array(1672268019, 971482440) index="0" unique_id=2109823172]
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
-theme_override_font_sizes/font_size = 28
 text = "Follow the instructions 
 that appear here!"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Panel2" parent="Tutorial System" unique_id=135222711 instance=ExtResource("22_ogluy")]
 offset_left = 758.0
@@ -472,11 +465,7 @@ offset_bottom = 705.0
 
 [node name="Label" parent="Tutorial System/Panel2/MarginContainer" parent_id_path=PackedInt32Array(135222711, 971482440) index="0" unique_id=2109823172]
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
-theme_override_font_sizes/font_size = 28
 text = "You can see food enter the Digestive Track here."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
 
 [node name="Panel3" parent="Tutorial System" unique_id=665775784 instance=ExtResource("22_ogluy")]
 offset_left = 194.0
@@ -486,11 +475,7 @@ offset_bottom = 705.0
 
 [node name="Label" parent="Tutorial System/Panel3/MarginContainer" parent_id_path=PackedInt32Array(665775784, 971482440) index="0" unique_id=2109823172]
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
-theme_override_font_sizes/font_size = 28
 text = "Tap the arrow to go to the lab"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Tutorial System/Panel3" unique_id=805531192]
 position = Vector2(-101, 79)
@@ -504,14 +489,10 @@ offset_bottom = 554.0
 
 [node name="Label" parent="Tutorial System/Panel4/MarginContainer" parent_id_path=PackedInt32Array(186251409, 971482440) index="0" unique_id=2109823172]
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
-theme_override_font_sizes/font_size = 28
 text = "Identify the mixture of solutions required based on the instructions. Then press pour to find out if it is correct!"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
 
 [connection signal="pressed" from="Solution Maker/Guide Button" to="." method="_on_guide_button_pressed"]
-[connection signal="pressed" from="Solution Maker/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Solution Maker/Guidebook/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="To Track" to="." method="_on_to_track_pressed"]
 [connection signal="pressed" from="To Lab" to="." method="_on_to_lab_pressed"]
 [connection signal="pressed" from="Up" to="." method="_on_up_pressed"]
