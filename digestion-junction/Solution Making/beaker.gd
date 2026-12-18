@@ -20,6 +20,7 @@ func drain():
 	for i in solutions:
 		i.empty()
 	components = []
+	caseinogens = 0
 
 
 func reset():

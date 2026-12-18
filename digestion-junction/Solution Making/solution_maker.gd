@@ -110,12 +110,13 @@ func _on_check_pressed() -> void:
 	score_label.text = "Score: " + str(score)
 	if !all_check.has(false):
 		next_level.show()
-		if GameManager.lab_levels[level + 1]:
+		if GameManager.played_levels[level]:
 			GameManager.score += roundi(score * 0.1)
 		else:
 			GameManager.score += score
-		if level + 1 < GameManager.lab_levels.size():
-			GameManager.lab_levels[level + 1] = true
+		if level + 1 < GameManager.unlocked_levels.size():
+			GameManager.unlocked_levels[level + 1] = true
+		GameManager.played_levels[level] = true
 
 func fix():
 	for i in flasks:

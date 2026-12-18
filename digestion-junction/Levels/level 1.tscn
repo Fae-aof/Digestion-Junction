@@ -6,8 +6,11 @@
 [ext_resource type="Resource" uid="uid://gre5q4j4wyqe" path="res://Levels/level 1_flask_sprite_list.tres" id="3_540j4"]
 [ext_resource type="FontFile" uid="uid://vr40trl6tfco" path="res://Fonts/CookedSans-Regular.otf" id="4_a63mx"]
 [ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="5_2hv3t"]
-[ext_resource type="PackedScene" uid="uid://bb2eh4ypf5f5l" path="res://UI and Menus/Guidebook.tscn" id="5_m8set"]
+[ext_resource type="PackedScene" uid="uid://bfgsj64dgi5x6" path="res://UI and Menus/Guidebook.tscn" id="5_m8set"]
+[ext_resource type="Texture2D" uid="uid://dw4xw7p5iran1" path="res://Sprites/Guide/Page 2a.png" id="6_dwgkd"]
+[ext_resource type="Texture2D" uid="uid://dp5uawmmerdwc" path="res://Sprites/Guide/Page 1a.png" id="6_r2mh0"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="7_1bp41"]
+[ext_resource type="Texture2D" uid="uid://bwm3bnciluo5j" path="res://Sprites/Alert.png" id="7_d3tkx"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="8_bu6x3"]
 [ext_resource type="Texture2D" uid="uid://c50uifinx3jke" path="res://Milestone 1 Sprites/guide (1).png" id="9_bu6x3"]
 [ext_resource type="Texture2D" uid="uid://cbnsjrs8pttoo" path="res://Sprites/Button.png" id="10_n48tk"]
@@ -47,11 +50,34 @@ level_scene = "res://Levels/level 2.tscn"
 solutions_list = ExtResource("2_a63mx")
 sprites_list = ExtResource("3_540j4")
 flask_count = 3
-cheats = false
 disable_pH = true
 
 [node name="Guidebook" parent="." unique_id=554511517 instance=ExtResource("5_m8set")]
-visible = false
+last_page = 1
+
+[node name="Panel" parent="Guidebook" index="0" unique_id=992254887]
+visible = true
+
+[node name="Page 1" parent="Guidebook/Panel/Pages Parent" parent_id_path=PackedInt32Array(554511517, 201944417) index="0" unique_id=1353537392]
+texture = ExtResource("6_r2mh0")
+
+[node name="Alert2" type="Sprite2D" parent="Guidebook/Panel/Pages Parent/Page 1" index="0" unique_id=249007779]
+position = Vector2(-447.99994, -398.66666)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("7_d3tkx")
+
+[node name="Alert3" type="Sprite2D" parent="Guidebook/Panel/Pages Parent/Page 1" index="1" unique_id=1193466416]
+position = Vector2(139.99995, -401.33328)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("7_d3tkx")
+
+[node name="Page 2" parent="Guidebook/Panel/Pages Parent" parent_id_path=PackedInt32Array(554511517, 201944417) index="1" unique_id=1144910913]
+texture = ExtResource("6_dwgkd")
+
+[node name="Alert2" type="Sprite2D" parent="Guidebook/Panel/Pages Parent/Page 2" index="0" unique_id=762665502]
+position = Vector2(-340.00003, -398.6667)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("7_d3tkx")
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
 visible = false
@@ -196,6 +222,7 @@ scale = Vector2(0.59999937, 0.59999937)
 texture = ExtResource("14_atwgk")
 
 [node name="Tutorial System" parent="." unique_id=664040848 node_paths=PackedStringArray("panels") instance=ExtResource("19_d3tkx")]
+visible = false
 panels = [NodePath("Panel"), NodePath("Panel2"), NodePath("Panel3"), NodePath("Panel4"), NodePath("Panel5")]
 
 [node name="Panel" parent="Tutorial System" unique_id=1672268019 instance=ExtResource("20_oir2b")]
@@ -251,6 +278,7 @@ text = "Press check to check your answers"
 [connection signal="pressed" from="Guide Button" to="." method="_on_guide_button_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/Close" to="." method="_on_close_pressed"]
 
+[editable path="Guidebook"]
 [editable path="Tutorial System/Panel"]
 [editable path="Tutorial System/Panel2"]
 [editable path="Tutorial System/Panel3"]

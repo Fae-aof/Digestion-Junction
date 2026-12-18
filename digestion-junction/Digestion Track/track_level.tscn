@@ -5,12 +5,9 @@
 [ext_resource type="Resource" uid="uid://bnpoc32ik2mby" path="res://Digestion Track/Resources/track_info.tres" id="2_j0l6e"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="2_vb88u"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="3_uqpas"]
-[ext_resource type="PackedScene" uid="uid://o38257nrejgb" path="res://Levels/full guide.tscn" id="4_j0l6e"]
-[ext_resource type="PackedScene" uid="uid://bb2eh4ypf5f5l" path="res://UI and Menus/Guidebook.tscn" id="5_ogluy"]
-[ext_resource type="FontFile" uid="uid://7plxl34vckcd" path="res://Fonts/Lato-Bold.ttf" id="5_uxcu0"]
+[ext_resource type="PackedScene" uid="uid://bb2eh4ypf5f5l" path="res://UI and Menus/Complete Guidebook.tscn" id="5_ogluy"]
 [ext_resource type="PackedScene" uid="uid://fm5xdxl86qsr" path="res://Digestion Track/track.tscn" id="5_x4dda"]
 [ext_resource type="PackedScene" uid="uid://co71wxdgxlkv" path="res://Spawner/spawner.tscn" id="6_44aes"]
-[ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="6_ptpfu"]
 [ext_resource type="Script" uid="uid://chscomoh11xkm" path="res://Digestion Track/track_spawner.gd" id="7_44aes"]
 [ext_resource type="Resource" uid="uid://boticvbrbrxsk" path="res://Digestion Track/Resources/small_mol_list.tres" id="8_x4dda"]
 [ext_resource type="StyleBox" uid="uid://br3eucqjtj0sg" path="res://Styleboxes/Orange Screen.tres" id="10_vp72e"]
@@ -66,31 +63,6 @@ disable_bact = false
 disable_check = true
 
 [node name="Guidebook" parent="Solution Maker" unique_id=554511517 instance=ExtResource("5_ogluy")]
-visible = false
-
-[node name="Close" type="Button" parent="Solution Maker/Guidebook" unique_id=512020759]
-offset_left = 532.0
-offset_top = 638.0
-offset_right = 744.0
-offset_bottom = 704.0
-focus_mode = 0
-focus_behavior_recursive = 1
-theme_override_colors/font_color = Color(0.23685831, 0.10008205, 0.008791575, 1)
-theme_override_fonts/font = ExtResource("5_uxcu0")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = ExtResource("6_ptpfu")
-theme_override_styles/pressed = ExtResource("6_ptpfu")
-theme_override_styles/hover = ExtResource("6_ptpfu")
-theme_override_styles/disabled = ExtResource("6_ptpfu")
-theme_override_styles/focus = ExtResource("6_ptpfu")
-text = "Close"
-
-[node name="MarginContainer" parent="Solution Maker" unique_id=485784704 instance=ExtResource("4_j0l6e")]
-visible = false
-offset_left = -4.0
-offset_top = 8.000001
-offset_right = -4.0
-offset_bottom = 8.0
 
 [node name="Panel" type="Panel" parent="." unique_id=1898073826 groups=["movable"]]
 anchors_preset = 15
@@ -481,7 +453,6 @@ offset_bottom = 554.0
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
 text = "Identify the mixture of solutions required based on the instructions. Then press pour to find out if it is correct!"
 
-[connection signal="pressed" from="Solution Maker/Guidebook/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="To Track" to="." method="_on_to_track_pressed"]
 [connection signal="pressed" from="To Lab" to="." method="_on_to_lab_pressed"]
 [connection signal="pressed" from="Up" to="." method="_on_up_pressed"]

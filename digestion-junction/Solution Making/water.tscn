@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bg4dsar057o4w"]
 
-[ext_resource type="Script" uid="uid://coc2vifpv17j8" path="res://Solution Making/water.gd" id="1_xk4vl"]
-[ext_resource type="Texture2D" uid="uid://rdtyvlh05msu" path="res://Sprites/water.png" id="2_6fiyc"]
+[ext_resource type="Script" path="res://Solution Making/water.gd" id="1_xk4vl"]
+[ext_resource type="Texture2D" uid="uid://rdtyvlh05msu" path="res://Sprites/flasks/water.png" id="2_6fiyc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwkdq"]
 bg_color = Color(0.23248088, 0.23248094, 0.2324808, 1)

@@ -1,22 +1,27 @@
-[gd_scene format=3 uid="uid://bb2eh4ypf5f5l"]
+[gd_scene format=3 uid="uid://bfgsj64dgi5x6"]
 
 [ext_resource type="Script" uid="uid://kx4nxgyq024p" path="res://UI and Menus/guidebook.gd" id="1_0bryh"]
 [ext_resource type="StyleBox" uid="uid://04cl58bvro7k" path="res://Styleboxes/Darken Grey.tres" id="2_832si"]
 [ext_resource type="Texture2D" uid="uid://dkte0hipenmu3" path="res://Sprites/GuideBook.PNG" id="2_c75tp"]
 [ext_resource type="Texture2D" uid="uid://b6fyby874uy5c" path="res://Sprites/Guide/Page 1.png" id="4_s7vs6"]
 [ext_resource type="Texture2D" uid="uid://bajpk5e2gp211" path="res://Sprites/Guide/Page 2.png" id="5_4nulg"]
-[ext_resource type="Texture2D" uid="uid://bgpejhf85gibn" path="res://Sprites/Guide/Page 3.png" id="6_7u8j8"]
-[ext_resource type="Texture2D" uid="uid://bvn72lqhrbb5u" path="res://Sprites/Guide/Page 4.png" id="7_c75tp"]
 [ext_resource type="Texture2D" uid="uid://c8v6oy2qjhxm2" path="res://Sprites/Book Icon.PNG" id="8_4nulg"]
-[ext_resource type="Texture2D" uid="uid://cacs1mar6nwj1" path="res://Sprites/Guide/Page 5.png" id="8_832si"]
+[ext_resource type="FontFile" uid="uid://7plxl34vckcd" path="res://Fonts/Lato-Bold.ttf" id="11_1vwyy"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="11_c75tp"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="12_832si"]
+[ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="12_tbst7"]
+[ext_resource type="Gradient" uid="uid://dyd8mll2054le" path="res://Solution Making/pH Gradient.tres" id="12_vq0kd"]
+[ext_resource type="Texture2D" uid="uid://bwm3bnciluo5j" path="res://Sprites/Alert.png" id="13_1vwyy"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1vivr"]
+gradient = ExtResource("12_vq0kd")
 
 [node name="Guidebook" type="CanvasLayer" unique_id=554511517]
 layer = 6
 script = ExtResource("1_0bryh")
 
 [node name="Panel" type="Panel" parent="." unique_id=992254887]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -32,29 +37,16 @@ texture = ExtResource("2_c75tp")
 [node name="Pages Parent" type="Node2D" parent="Panel" unique_id=201944417]
 
 [node name="Page 1" type="Sprite2D" parent="Panel/Pages Parent" unique_id=1353537392]
+visible = false
 position = Vector2(640, 379)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("4_s7vs6")
 
 [node name="Page 2" type="Sprite2D" parent="Panel/Pages Parent" unique_id=1144910913]
+visible = false
 position = Vector2(640, 379)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("5_4nulg")
-
-[node name="Page 3" type="Sprite2D" parent="Panel/Pages Parent" unique_id=1068256056]
-position = Vector2(640, 379)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("6_7u8j8")
-
-[node name="Page 4" type="Sprite2D" parent="Panel/Pages Parent" unique_id=2079313435]
-position = Vector2(640, 379)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("7_c75tp")
-
-[node name="Page 5" type="Sprite2D" parent="Panel/Pages Parent" unique_id=1183357283]
-position = Vector2(640, 379)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("8_832si")
 
 [node name="Back" type="Button" parent="Panel" unique_id=86524234]
 layout_mode = 0
@@ -74,6 +66,29 @@ offset_bottom = 699.0
 icon = ExtResource("12_832si")
 flat = true
 
+[node name="Close" type="Button" parent="Panel" unique_id=362704687]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 638.0
+offset_right = 744.0
+offset_bottom = 704.0
+focus_mode = 0
+focus_behavior_recursive = 1
+theme_override_colors/font_color = Color(0.23685831, 0.10008205, 0.008791575, 1)
+theme_override_fonts/font = ExtResource("11_1vwyy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("12_tbst7")
+theme_override_styles/pressed = ExtResource("12_tbst7")
+theme_override_styles/hover = ExtResource("12_tbst7")
+theme_override_styles/disabled = ExtResource("12_tbst7")
+theme_override_styles/focus = ExtResource("12_tbst7")
+text = "Close"
+
+[node name="Alert2" type="Sprite2D" parent="Panel" unique_id=1566000649]
+position = Vector2(1087, 592.00006)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("13_1vwyy")
+
 [node name="Guide Button" type="Button" parent="." unique_id=1261053336]
 offset_left = 5.0
 offset_top = 4.0
@@ -83,6 +98,21 @@ scale = Vector2(0.666, 0.666)
 icon = ExtResource("8_4nulg")
 flat = true
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1928470681]
+visible = false
+offset_left = 285.0
+offset_top = 269.0
+offset_right = 876.0
+offset_bottom = 352.0
+texture = SubResource("GradientTexture1D_1vivr")
+
+[node name="Alert" type="Sprite2D" parent="." unique_id=465616447]
+visible = false
+position = Vector2(28.000004, 85.00001)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("13_1vwyy")
+
 [connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Panel/Forward" to="." method="_on_forward_pressed"]
+[connection signal="pressed" from="Panel/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="Guide Button" to="." method="_on_guide_button_pressed"]

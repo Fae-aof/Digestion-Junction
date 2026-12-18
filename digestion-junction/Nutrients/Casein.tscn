@@ -2,38 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dawbk2qxlgih2" path="res://Nutrients/Nutrient.gd" id="1_ae5f1"]
 [ext_resource type="PackedScene" uid="uid://dmerwsw4q4jwf" path="res://Nutrients/Polypeptide.tscn" id="2_01yo4"]
-[ext_resource type="Texture2D" uid="uid://c3aqf3x6jet74" path="res://Milestone 1 Sprites/rotating_orbs.png" id="3_01yo4"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ulbsa"]
-atlas = ExtResource("3_01yo4")
-region = Rect2(0, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_favkb"]
-atlas = ExtResource("3_01yo4")
-region = Rect2(32, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yrye2"]
-atlas = ExtResource("3_01yo4")
-region = Rect2(64, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ic1y3"]
-atlas = ExtResource("3_01yo4")
-region = Rect2(96, 96, 32, 32)
+[ext_resource type="Texture2D" uid="uid://g87447av1wa" path="res://Sprites/Molecules/mol_casein.png" id="3_01yo4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ulbsa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_favkb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yrye2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ic1y3")
+"texture": ExtResource("3_01yo4")
 }],
 "loop": 1,
 "name": &"Molecule",
@@ -50,7 +25,7 @@ min_num = 2
 max_num = 5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1397026834]
-scale = Vector2(1.42, 1.42)
+scale = Vector2(0.365, 0.365)
 sprite_frames = SubResource("SpriteFrames_1vivr")
 animation = &"Molecule"
 

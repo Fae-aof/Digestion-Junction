@@ -10,6 +10,7 @@ extends Node2D
 var nutrient_scene
 var x
 var y
+var milk_pos
 
 var mucus_added = false
 
@@ -19,8 +20,10 @@ var mucus_added = false
 func _ready() -> void:
 	x = bottom_right.position.x
 	y = bottom_right.position.y
+	milk_pos = milk_marker.position
 	bottom_right.queue_free()
 	top_left.queue_free()
+	milk_marker.queue_free()
 
 func spawn_nutrients(scene : PackedScene):
 	for i in limit:
@@ -34,7 +37,7 @@ func spawn_nutrients(scene : PackedScene):
 func spawn_milk():
 	for i in limit:
 		var nutrient = lactose.instantiate()
-		nutrient.global_position = milk_marker.position + Vector2(randf_range(-15, 15), randf_range(-5, 5))
+		nutrient.global_position = milk_pos + Vector2(randf_range(-15, 15), randf_range(-5, 5))
 		if mucus_added:
 			nutrient.soft = true
 		add_child(nutrient)
@@ -44,7 +47,7 @@ func spawn_casein():
 	await get_tree().create_timer(1.5).timeout
 	for i in limit:
 		var nutrient = casein.instantiate()
-		nutrient.global_position = milk_marker.position + Vector2(randf_range(-15, 15), randf_range(-5, 5))
+		nutrient.global_position = milk_pos + Vector2(randf_range(-15, 15), randf_range(-5, 5))
 		if mucus_added:
 			nutrient.soft = true
 		add_child(nutrient)

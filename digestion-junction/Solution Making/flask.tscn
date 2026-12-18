@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dimxi3m5j4egk"]
 
 [ext_resource type="Script" uid="uid://diuhexep1v0y0" path="res://Solution Making/flask.gd" id="1_xwkdq"]
-[ext_resource type="Texture2D" uid="uid://cgf1a58kok4rl" path="res://Sprites/blue flask.png" id="2_afk7r"]
+[ext_resource type="Texture2D" uid="uid://cgf1a58kok4rl" path="res://Sprites/flasks/blue flask.png" id="2_afk7r"]
 [ext_resource type="StyleBox" uid="uid://cab7kik7st1l2" path="res://Styleboxes/Text Input White.tres" id="3_afk7r"]
 [ext_resource type="StyleBox" uid="uid://ds640v1v8o828" path="res://Styleboxes/Text Input Fixed.tres" id="3_al0mr"]
 [ext_resource type="Texture2D" uid="uid://dojraq2tyuwea" path="res://Sprites/check.png" id="4_al0mr"]

@@ -8,7 +8,7 @@ func _ready() -> void:
 	for i in level_parent.get_children():
 		i.level_scene = "res://Levels/level " + str(level) + ".tscn"
 		i.text = str(level)
-		i.disabled = !GameManager.lab_levels[level]
+		i.disabled = !GameManager.unlocked_levels[level]
 		level += 1
 	score_label.text = "Score: " + str(GameManager.score)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rdtyvlh05msu"
-path="res://.godot/imported/water.png-4cfdb011f1597591b095678ad1dbd40e.ctex"
+uid="uid://dp5uawmmerdwc"
+path="res://.godot/imported/Page 1a.png-8f1dfc014b09c21eb9a231a64cc170f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/water.png"
-dest_files=["res://.godot/imported/water.png-4cfdb011f1597591b095678ad1dbd40e.ctex"]
+source_file="res://Sprites/Guide/Page 1a.png"
+dest_files=["res://.godot/imported/Page 1a.png-8f1dfc014b09c21eb9a231a64cc170f2.ctex"]
 
 [params]
 

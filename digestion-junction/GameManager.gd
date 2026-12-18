@@ -1,11 +1,13 @@
 extends Node
 
-var lab_levels = [null, true]
+var unlocked_levels = [null, true]
+var played_levels = [null, false]
 var score = 0
 
 func _ready() -> void:
 	for i in 4:
-		lab_levels.append(false)
+		unlocked_levels.append(false)
+		played_levels.append(false)
 
 
 #list of canvas layers

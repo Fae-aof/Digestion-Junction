@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="sprite_list" format=3 uid="uid://ejwsato6eg3h"]
 
 [ext_resource type="Script" uid="uid://mkeyn1cfuan6" path="res://Solution Making/Solution List Resource/sprite_list_resource.gd" id="1_lu1iq"]
-[ext_resource type="Texture2D" uid="uid://dx7ucfg5yfjw8" path="res://Sprites/red flask.png" id="2_lu1iq"]
-[ext_resource type="Texture2D" uid="uid://cgf1a58kok4rl" path="res://Sprites/blue flask.png" id="3_enxrs"]
-[ext_resource type="Texture2D" uid="uid://dvv5bsy2dgg4x" path="res://Sprites/yellow flask.png" id="4_0nqfl"]
-[ext_resource type="Texture2D" uid="uid://bik02lfax13rg" path="res://Sprites/green flask.png" id="5_08eru"]
-[ext_resource type="Texture2D" uid="uid://bq7cypmb64anf" path="res://Sprites/purple flask.png" id="6_srsna"]
+[ext_resource type="Texture2D" uid="uid://dx7ucfg5yfjw8" path="res://Sprites/flasks/red flask.png" id="2_lu1iq"]
+[ext_resource type="Texture2D" uid="uid://cgf1a58kok4rl" path="res://Sprites/flasks/blue flask.png" id="3_enxrs"]
+[ext_resource type="Texture2D" uid="uid://dvv5bsy2dgg4x" path="res://Sprites/flasks/yellow flask.png" id="4_0nqfl"]
+[ext_resource type="Texture2D" uid="uid://bik02lfax13rg" path="res://Sprites/flasks/green flask.png" id="5_08eru"]
+[ext_resource type="Texture2D" uid="uid://bq7cypmb64anf" path="res://Sprites/flasks/purple flask.png" id="6_srsna"]
 
 [resource]
 script = ExtResource("1_lu1iq")

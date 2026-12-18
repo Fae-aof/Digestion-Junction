@@ -1,38 +1,13 @@
 [gd_scene format=3 uid="uid://ks78l4ayng74"]
 
 [ext_resource type="Script" uid="uid://nut6ombiosli" path="res://Nutrients/bacteria.gd" id="1_nxi85"]
-[ext_resource type="Texture2D" uid="uid://c3aqf3x6jet74" path="res://Milestone 1 Sprites/rotating_orbs.png" id="3_s6ym1"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_banmn"]
-atlas = ExtResource("3_s6ym1")
-region = Rect2(0, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2hduj"]
-atlas = ExtResource("3_s6ym1")
-region = Rect2(32, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pnm41"]
-atlas = ExtResource("3_s6ym1")
-region = Rect2(64, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ex7wn"]
-atlas = ExtResource("3_s6ym1")
-region = Rect2(96, 192, 32, 32)
+[ext_resource type="Texture2D" uid="uid://bj4gvai8b0rxh" path="res://Sprites/Molecules/mol_bacteria.png" id="2_nxi85"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_banmn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2hduj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pnm41")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ex7wn")
+"texture": ExtResource("2_nxi85")
 }],
 "loop": 1,
 "name": &"Molecule",
@@ -46,7 +21,7 @@ radius = 9.055386
 script = ExtResource("1_nxi85")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1397026834]
-scale = Vector2(0.86, 0.86)
+scale = Vector2(0.22, 0.22)
 sprite_frames = SubResource("SpriteFrames_1vivr")
 animation = &"Molecule"
 

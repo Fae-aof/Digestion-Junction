@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgf1a58kok4rl"
-path="res://.godot/imported/blue flask.png-74a293d803aa78ef37fb20162793c332.ctex"
+uid="uid://1t8bu42w3jd2"
+path="res://.godot/imported/orange flask.png-ab70d8c5c738b768ad1585190751b4d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/blue flask.png"
-dest_files=["res://.godot/imported/blue flask.png-74a293d803aa78ef37fb20162793c332.ctex"]
+source_file="res://Sprites/flasks/orange flask.png"
+dest_files=["res://.godot/imported/orange flask.png-ab70d8c5c738b768ad1585190751b4d7.ctex"]
 
 [params]
 

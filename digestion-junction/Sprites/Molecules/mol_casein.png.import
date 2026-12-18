@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvv5bsy2dgg4x"
-path="res://.godot/imported/yellow flask.png-ce85d2fc7b2cb29342ff6a18b9c7c36a.ctex"
+uid="uid://g87447av1wa"
+path="res://.godot/imported/mol_casein.png-6f666a2d3f7f818aaf9d3bb140c5cf15.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/yellow flask.png"
-dest_files=["res://.godot/imported/yellow flask.png-ce85d2fc7b2cb29342ff6a18b9c7c36a.ctex"]
+source_file="res://Sprites/Molecules/mol_casein.png"
+dest_files=["res://.godot/imported/mol_casein.png-6f666a2d3f7f818aaf9d3bb140c5cf15.ctex"]
 
 [params]
 

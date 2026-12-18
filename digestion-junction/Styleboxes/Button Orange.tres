@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://dxe7ss00688x1"]
 
-[ext_resource type="Texture2D" uid="uid://cbnsjrs8pttoo" path="res://Sprites/Button.png" id="1_sxdcg"]
+[ext_resource type="Texture2D" uid="uid://8wfbnjamt4jd" path="res://Sprites/Button_Thinner.png" id="1_sxdcg"]
 
 [resource]
 content_margin_left = 0.0
