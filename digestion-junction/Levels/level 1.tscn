@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://gre5q4j4wyqe" path="res://Levels/level 1_flask_sprite_list.tres" id="3_540j4"]
 [ext_resource type="FontFile" uid="uid://vr40trl6tfco" path="res://Fonts/CookedSans-Regular.otf" id="4_a63mx"]
 [ext_resource type="StyleBox" uid="uid://dxe7ss00688x1" path="res://Styleboxes/Button Orange.tres" id="5_2hv3t"]
+[ext_resource type="PackedScene" uid="uid://bb2eh4ypf5f5l" path="res://UI and Menus/Guidebook.tscn" id="5_m8set"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="7_1bp41"]
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="8_bu6x3"]
 [ext_resource type="Texture2D" uid="uid://c50uifinx3jke" path="res://Milestone 1 Sprites/guide (1).png" id="9_bu6x3"]
@@ -46,9 +47,13 @@ level_scene = "res://Levels/level 2.tscn"
 solutions_list = ExtResource("2_a63mx")
 sprites_list = ExtResource("3_540j4")
 flask_count = 3
+cheats = false
 disable_pH = true
 
+[node name="Guidebook" parent="." unique_id=554511517 instance=ExtResource("5_m8set")]
+
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
+visible = false
 offset_left = 104.0
 offset_top = 404.0
 offset_right = 747.0
@@ -78,6 +83,7 @@ We need to identify the solutions inside each of these flasks."
 autowrap_mode = 2
 
 [node name="Forward" type="Button" parent="." unique_id=1305440371]
+visible = false
 modulate = Color(0.7956574, 0.7279356, 0.9919309, 1)
 offset_left = 659.00006
 offset_top = 530.0
@@ -88,6 +94,7 @@ icon = ExtResource("7_1bp41")
 flat = true
 
 [node name="Back" type="Button" parent="." unique_id=1176020009]
+visible = false
 modulate = Color(0.7956574, 0.7279356, 0.9919309, 1)
 offset_left = 66.0
 offset_top = 529.0
@@ -98,6 +105,7 @@ icon = ExtResource("8_bu6x3")
 flat = true
 
 [node name="Guide Button" type="Button" parent="." unique_id=1078177942]
+visible = false
 offset_left = -4.0
 offset_top = 8.000001
 offset_right = 516.0

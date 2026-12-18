@@ -4,7 +4,6 @@ extends Control
 @onready var flask_label: TextEdit = $Flask_Label
 @onready var checkmark: Sprite2D = $Check
 
-@onready var correct_stylebox = preload("res://Styleboxes/Text Input Correct.tres")
 @onready var incorrect_stylebox = preload("res://Styleboxes/Text Input Incorrect.tres")
 @onready var incorrect_flash_stylebox = preload("res://Styleboxes/Text Input Incorrect Dark.tres")
 
@@ -29,9 +28,25 @@ func check():
 	input = flask_label.text.to_lower()
 	if input == solution:
 		correct = true
-		flask_label.add_theme_stylebox_override("normal", correct_stylebox)
 		flask_label.editable = false
 		checkmark.show()
+	elif input != "" and input != past_answer :
+		incorrect = true
+		flask_label.add_theme_stylebox_override("normal", incorrect_flash_stylebox)
+		await get_tree().create_timer(0.3).timeout
+		flask_label.add_theme_stylebox_override("normal", incorrect_stylebox)
+		past_answer = input
+	else: 
+		incorrect = false
+		flask_label.add_theme_stylebox_override("normal", incorrect_flash_stylebox)
+		await get_tree().create_timer(0.3).timeout
+		flask_label.add_theme_stylebox_override("normal", incorrect_stylebox)
+
+func fix():
+	input = flask_label.text.to_lower()
+	if input == solution:
+		correct = true
+		flask_label.editable = false
 	elif input != "" and input != past_answer :
 		incorrect = true
 		flask_label.add_theme_stylebox_override("normal", incorrect_flash_stylebox)

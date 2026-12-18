@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://diuhexep1v0y0" path="res://Solution Making/flask.gd" id="1_xwkdq"]
 [ext_resource type="Texture2D" uid="uid://cgf1a58kok4rl" path="res://Sprites/blue flask.png" id="2_afk7r"]
 [ext_resource type="StyleBox" uid="uid://cab7kik7st1l2" path="res://Styleboxes/Text Input White.tres" id="3_afk7r"]
+[ext_resource type="StyleBox" uid="uid://ds640v1v8o828" path="res://Styleboxes/Text Input Fixed.tres" id="3_al0mr"]
 [ext_resource type="Texture2D" uid="uid://dojraq2tyuwea" path="res://Sprites/check.png" id="4_al0mr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwkdq"]
@@ -37,12 +38,14 @@ grow_vertical = 2
 scale = Vector2(0.7882905, 0.7882905)
 theme_override_colors/search_result_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_readonly_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("3_afk7r")
+theme_override_styles/read_only = ExtResource("3_al0mr")
 
 [node name="Check" type="Sprite2D" parent="." unique_id=473963715]
 visible = false
-position = Vector2(99.337944, 191.74533)
+position = Vector2(93.56247, 153.62729)
 scale = Vector2(0.34, 0.34)
 texture = ExtResource("4_al0mr")
 

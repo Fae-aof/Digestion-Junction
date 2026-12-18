@@ -122,7 +122,10 @@ func _on_check_pressed() -> void:
 			GameManager.score += score
 		if level + 1 < GameManager.lab_levels.size():
 			GameManager.lab_levels[level + 1] = true
-		
+
+func fix():
+	for i in flasks:
+		i.fix()
 
 func _on_next_level_pressed() -> void:
 	get_tree().change_scene_to_file(level_scene)

@@ -13,6 +13,7 @@ extends CanvasLayer
 
 
 var at_lab = false
+var moving = false
 
 @onready var prompt_title: Label = $"Prompts/MarginContainer/Prompt Title"
 var labels
@@ -64,6 +65,7 @@ func _ready() -> void:
 	guide = track_resource.goal_desc
 	locations = track_resource.location
 	labels = components.get_children()
+	solution_maker.fix()
 	answers = track.current_ans
 	track.score -= 150
 	update_prompt()
@@ -77,11 +79,14 @@ func update_prompt():
 		track.update_hl(locations[sections])
 
 func _on_to_track_pressed() -> void:
-	if at_lab:
+	if at_lab and !moving:
+		moving = true
 		update_labels()
 		var tween = create_tween()
 		tween.tween_property(camera, "global_position", camera.global_position + Vector2(1280, 0), 0.4)
 		at_lab = false
+		await get_tree().create_timer(0.4).timeout
+		moving = false
 	
 func update_labels():
 	for i in labels:
@@ -93,10 +98,13 @@ func update_labels():
 		count += 1
 
 func _on_to_lab_pressed() -> void:
-	if !at_lab:
+	if !at_lab and !moving:
+		moving = true
 		var tween = create_tween()
 		tween.tween_property(camera, "global_position", camera.global_position - Vector2(1280, 0), 0.4)
 		at_lab = true
+		await get_tree().create_timer(0.4).timeout
+		moving = false
 
 func _on_pour_solution_pressed() -> void:
 	var incorrect = solution_maker.beaker.components.duplicate()
