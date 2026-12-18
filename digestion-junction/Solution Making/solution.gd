@@ -6,7 +6,7 @@ var enzyme_dict = {"amylase": "starch", "protease": "protein", "pepsin" : "prote
 					"lipase": "fats", "maltase" : "maltose", "mucin" : null,
 					"water": null, "hydrochloric acid": null, 
 					"sodium hydrogen carbonate": null,
-					"lysozyme" : "bacteria", "rennin" : "casein",
+					"lysozyme" : "bacteria", "rennin" : null,
 					"lactase" : "lactose", "bile" : "fats",
 					"milk" :  null}
 var filled = false

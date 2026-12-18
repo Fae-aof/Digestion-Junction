@@ -51,6 +51,7 @@ cheats = false
 disable_pH = true
 
 [node name="Guidebook" parent="." unique_id=554511517 instance=ExtResource("5_m8set")]
+visible = false
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
 visible = false

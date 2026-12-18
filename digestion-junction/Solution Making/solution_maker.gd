@@ -86,15 +86,9 @@ func _on_reset_pressed() -> void:
 func flask_pressed(solution_name : String, colour : String):
 	beaker.add_solution(solution_name, colour)
 	if pH_solutions_dict.has(solution_name):
-		change_pH(pH_solutions_dict[solution_name])
-	elif pH == null:
-		pH = 7
-
-func change_pH(added_pH : int):
-	if pH != null:
-		pH = (pH + added_pH)/2
-	else:
-		pH = added_pH
+		beaker.change_pH(pH_solutions_dict[solution_name])
+	elif beaker.pH == null:
+		beaker.pH = 7
 
 func _on_p_h_button_pressed() -> void:
 	if pH != null:
@@ -133,22 +127,12 @@ func _on_next_level_pressed() -> void:
 
 func _on_water_pressed() -> void:
 	beaker.add_solution("water", "7cb8fb48")
-	change_pH(7)
+	beaker.change_pH(7)
 	
 func _on_milk_pressed() -> void:
 	beaker.add_solution("milk", "ffffff70")
-	for i in 8:
-		var nutrient = lactose_scene.instantiate()
-		nutrient.global_position = milk_marker.global_position + Vector2(randf_range(-20, 20), randf_range(0, 20))
-		add_child(nutrient)
-		var casein = casein_scene.instantiate()
-		casein.global_position = milk_marker.global_position + Vector2(randf_range(-20, 20), randf_range(0, 20))
-		if beaker.spawner.mucus_added == true:
-			nutrient.soft = true
-			casein.soft = true
-		add_child(casein)
-		await get_tree().create_timer(0.1).timeout
-	change_pH(7)
+	beaker.change_pH(7)
+	beaker.milk_added()
 
 func update_flasks():
 	for i in flasks:

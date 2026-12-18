@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_2dku5")
-names = Array[String](["amylase", "protease", "lipase", "hydrochloric acid", "bile", "lactase", "pepsin"])
+names = Array[String](["amylase", "protease", "lipase", "hydrochloric acid", "rennin", "lactase", "pepsin"])
 metadata/_custom_type_script = "uid://cqg0uuq8dlirv"

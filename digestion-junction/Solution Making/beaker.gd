@@ -9,7 +9,11 @@ extends Node2D
 @onready var fats_scene = preload("res://Nutrients/Fats.tscn")
 @onready var bacteria_scene = preload("res://Nutrients/Bacteria.tscn")
 
+
+
 var components = []
+var caseinogens = 0
+var pH = null
 
 func drain():
 	var solutions = solution_marker.get_children()
@@ -31,8 +35,23 @@ func add_solution(solution_name : String, colour : String):
 	components.append(solution_name)
 	if components.has("water") and components.has("mucin"):
 		mucus_added()
+	if solution_name == "rennin":
+		for i in caseinogens:
+			spawner.spawn_casein()
+		caseinogens = 0
 
+func change_pH(added_pH : int):
+	if pH != null:
+		pH = (pH + added_pH)/2
+	else:
+		pH = added_pH
 
+func milk_added():
+	spawner.spawn_milk()
+	caseinogens += 1
+	if components.has("rennin"):
+		spawner.spawn_casein()
+		caseinogens -= 1
 
 func spawn_starch():
 	spawner.spawn_nutrients(starch_scene)
