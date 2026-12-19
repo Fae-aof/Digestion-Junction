@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://db2mcwvd3w11m"]
+
+[ext_resource type="AudioStream" uid="uid://bj3f002xbqyhq" path="res://Sound FX/543183__garuda1982__plop-sound-effect.wav" id="1_7hxy8"]
+[ext_resource type="Script" uid="uid://b5pm5sgm5mh75" path="res://plop.gd" id="1_cqmem"]
+
+[node name="Plop" type="AudioStreamPlayer2D" unique_id=1313230993]
+stream = ExtResource("1_7hxy8")
+autoplay = true
+script = ExtResource("1_cqmem")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

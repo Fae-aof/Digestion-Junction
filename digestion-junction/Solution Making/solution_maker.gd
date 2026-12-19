@@ -39,6 +39,9 @@ var beaker_num = 0
 var pH = null
 var pH_solutions_dict = {"hydrochloric acid": 2, "sodium hydrogen carbonate": 8, "water" : 7}
 
+@onready var pouring_sound: AudioStreamPlayer2D = $"Pouring sound"
+
+
 func _ready() -> void:
 	beakers = beaker_parent.get_children()
 	beaker = beakers[beaker_num]
@@ -127,10 +130,16 @@ func _on_next_level_pressed() -> void:
 
 
 func _on_water_pressed() -> void:
+	pouring_sound.pitch_scale = randf_range(0.6, 2)
+	pouring_sound.volume_db = randf_range(0, 2)
+	pouring_sound.play()
 	beaker.add_solution("water", "7cb8fb48")
 	beaker.change_pH(7)
 	
 func _on_milk_pressed() -> void:
+	pouring_sound.pitch_scale = randf_range(0.6, 2)
+	pouring_sound.volume_db = randf_range(0, 2)
+	pouring_sound.play()
 	beaker.add_solution("milk", "ffffff70")
 	beaker.change_pH(7)
 	beaker.milk_added()

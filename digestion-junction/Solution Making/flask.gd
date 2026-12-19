@@ -1,5 +1,7 @@
 extends Control
 
+@onready var pouring_sound: AudioStreamPlayer2D = $"Pouring sound"
+
 @onready var button: Button = $Button
 @onready var flask_label: TextEdit = $Flask_Label
 @onready var checkmark: Sprite2D = $Check
@@ -18,6 +20,9 @@ var past_answer = ""
 signal add_solution(solution_name : String)
 
 func _on_button_pressed() -> void:
+	pouring_sound.pitch_scale = randf_range(0.6, 2)
+	pouring_sound.volume_db = randf_range(3, 5)
+	pouring_sound.play()
 	add_solution.emit(solution, colour)
 	button.disabled = true
 

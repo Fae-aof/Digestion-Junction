@@ -17,6 +17,9 @@ var fats_scene
 var emulsified = false
 
 var soft = false
+
+@onready var plop = preload("res://plop.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	fats_scene = load("res://Nutrients/Fats.tscn")
@@ -28,6 +31,9 @@ func break_down():
 		time = time/3
 	var number = randi_range(min_num, max_num)
 	await get_tree().create_timer(time).timeout
+	var plip = plop.instantiate()
+	plip.low = true
+	get_parent().get_parent().add_child(plip)
 	if is_in_group("lactose"):
 		var component = galactose_scene.instantiate()
 		get_parent().add_child.call_deferred(component)

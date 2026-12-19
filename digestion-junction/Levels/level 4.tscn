@@ -58,6 +58,7 @@ scale = Vector2(0.66, 0.66)
 texture = ExtResource("9_kevka")
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
+visible = false
 offset_left = 103.0
 offset_top = 434.0
 offset_right = 748.0
@@ -87,6 +88,7 @@ We need to identify the solutions inside each of these flasks."
 autowrap_mode = 2
 
 [node name="Forward" type="Button" parent="." unique_id=1305440371]
+visible = false
 modulate = Color(0.7956574, 0.7279356, 0.9919309, 1)
 offset_left = 667.00006
 offset_top = 555.0
@@ -97,6 +99,7 @@ icon = ExtResource("7_kevka")
 flat = true
 
 [node name="Back" type="Button" parent="." unique_id=1176020009]
+visible = false
 modulate = Color(0.7956574, 0.7279356, 0.9919309, 1)
 offset_left = 74.0
 offset_top = 554.0

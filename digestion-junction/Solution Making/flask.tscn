@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cab7kik7st1l2" path="res://Styleboxes/Text Input White.tres" id="3_afk7r"]
 [ext_resource type="StyleBox" uid="uid://ds640v1v8o828" path="res://Styleboxes/Text Input Fixed.tres" id="3_al0mr"]
 [ext_resource type="Texture2D" uid="uid://dojraq2tyuwea" path="res://Sprites/check.png" id="4_al0mr"]
+[ext_resource type="AudioStream" uid="uid://dqjmrtksfiavn" path="res://Sound FX/853900__alexzavesa__water-drop-tap-4.wav" id="6_66oo0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwkdq"]
 bg_color = Color(0.23248088, 0.23248094, 0.2324808, 1)
@@ -48,5 +49,8 @@ visible = false
 position = Vector2(93.56247, 153.62729)
 scale = Vector2(0.34, 0.34)
 texture = ExtResource("4_al0mr")
+
+[node name="Pouring sound" type="AudioStreamPlayer2D" parent="." unique_id=62852299]
+stream = ExtResource("6_66oo0")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

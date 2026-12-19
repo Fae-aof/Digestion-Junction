@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2ta27htetec"]
+
+[ext_resource type="Script" uid="uid://j8btryghmboj" path="res://GameManager.gd" id="1_aelf4"]
+[ext_resource type="AudioStream" uid="uid://bj3f002xbqyhq" path="res://Sound FX/543183__garuda1982__plop-sound-effect.wav" id="1_p13vs"]
+
+[node name="GameManager" type="Node2D" unique_id=1713360168]
+script = ExtResource("1_aelf4")
+
+[node name="Plop sound" type="AudioStreamPlayer2D" parent="." unique_id=2135931372]
+stream = ExtResource("1_p13vs")

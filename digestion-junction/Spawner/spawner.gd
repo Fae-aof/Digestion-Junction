@@ -6,6 +6,7 @@ extends Node2D
 
 @onready var casein = preload("res://Nutrients/Casein.tscn")
 @onready var lactose = preload("res://Nutrients/Lactose.tscn")
+@onready var plop = preload("res://plop.tscn")
 
 var nutrient_scene
 var x
@@ -27,6 +28,8 @@ func _ready() -> void:
 
 func spawn_nutrients(scene : PackedScene):
 	for i in limit:
+		var plip = plop.instantiate()
+		get_parent().add_child(plip)
 		var nutrient = scene.instantiate()
 		nutrient.global_position = Vector2(randf_range(-x, x), randf_range(-y, y))
 		if mucus_added:

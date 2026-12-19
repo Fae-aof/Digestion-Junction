@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bar2076lmp0br" path="res://Sprites/back arrow.png" id="14_o715w"]
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="15_2nemw"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="15_i3kvv"]
+[ext_resource type="AudioStream" uid="uid://dqjmrtksfiavn" path="res://Sound FX/853900__alexzavesa__water-drop-tap-4.wav" id="18_4bc6o"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 0.8980392, 0.75686276, 1)
@@ -329,6 +330,9 @@ texture = ExtResource("14_i3kvv")
 position = Vector2(855, 147)
 scale = Vector2(0.38999975, 0.38999975)
 texture = ExtResource("15_2nemw")
+
+[node name="Pouring sound" type="AudioStreamPlayer2D" parent="." unique_id=1569071135]
+stream = ExtResource("18_4bc6o")
 
 [connection signal="pressed" from="Drain" to="." method="_on_drain_pressed"]
 [connection signal="pressed" from="Reset" to="." method="_on_reset_pressed"]

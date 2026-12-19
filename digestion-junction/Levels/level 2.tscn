@@ -50,6 +50,7 @@ scale = Vector2(0.66, 0.66)
 texture = ExtResource("7_hf530")
 
 [node name="Guide" type="Panel" parent="." unique_id=1112067197]
+visible = false
 offset_left = 104.0
 offset_top = 426.0
 offset_right = 747.0
@@ -79,6 +80,7 @@ We need to identify the solutions inside each of these flasks."
 autowrap_mode = 2
 
 [node name="Forward" type="Button" parent="." unique_id=1305440371]
+visible = false
 modulate = Color(0.7956574, 0.7279356, 0.9919309, 1)
 offset_left = 665.00006
 offset_top = 556.0
@@ -89,6 +91,7 @@ icon = ExtResource("7_1bp41")
 flat = true
 
 [node name="Back" type="Button" parent="." unique_id=1176020009]
+visible = false
 modulate = Color(0.7956574, 0.7279356, 0.9919309, 1)
 offset_left = 72.0
 offset_top = 555.0

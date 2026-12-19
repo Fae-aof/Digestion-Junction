@@ -4,6 +4,7 @@ extends RigidBody2D
 @export var min_time : float = 1.5
 @export var max_time : float = 3
 
+var soft
 
 func _ready() -> void:
 	animation.play("Molecule")
