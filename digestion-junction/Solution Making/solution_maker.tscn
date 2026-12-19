@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://si4u1sqiytdw" path="res://Sprites/Molecules/mol_fats.png" id="15_2nemw"]
 [ext_resource type="Texture2D" uid="uid://bfgnyi8sbya7r" path="res://Sprites/forward arrow.png" id="15_i3kvv"]
 [ext_resource type="AudioStream" uid="uid://dqjmrtksfiavn" path="res://Sound FX/853900__alexzavesa__water-drop-tap-4.wav" id="18_4bc6o"]
+[ext_resource type="AudioStream" uid="uid://ylxy1bj4t8i3" path="res://Sound FX/654321__gronkjaer__correctch_new.mp3" id="19_yqmo6"]
+[ext_resource type="AudioStream" uid="uid://dnrwwkh3ruhek" path="res://Sound FX/844147__mihacappy__sfx_wrong_generic.wav" id="20_qrih1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 0.8980392, 0.75686276, 1)
@@ -333,6 +335,12 @@ texture = ExtResource("15_2nemw")
 
 [node name="Pouring sound" type="AudioStreamPlayer2D" parent="." unique_id=1569071135]
 stream = ExtResource("18_4bc6o")
+
+[node name="Correct sound" type="AudioStreamPlayer2D" parent="." unique_id=1695248803]
+stream = ExtResource("19_yqmo6")
+
+[node name="Wrong sound" type="AudioStreamPlayer2D" parent="." unique_id=1073317803]
+stream = ExtResource("20_qrih1")
 
 [connection signal="pressed" from="Drain" to="." method="_on_drain_pressed"]
 [connection signal="pressed" from="Reset" to="." method="_on_reset_pressed"]

@@ -40,6 +40,8 @@ var pH = null
 var pH_solutions_dict = {"hydrochloric acid": 2, "sodium hydrogen carbonate": 8, "water" : 7}
 
 @onready var pouring_sound: AudioStreamPlayer2D = $"Pouring sound"
+@onready var correct_sound: AudioStreamPlayer2D = $"Correct sound"
+@onready var wrong_sound: AudioStreamPlayer2D = $"Wrong sound"
 
 
 func _ready() -> void:
@@ -109,6 +111,10 @@ func _on_check_pressed() -> void:
 			new_score += 100
 		elif i.incorrect:
 			mistakes += 1
+	if new_score - mistakes * 15 > score:
+		correct_sound.play()
+	elif new_score - mistakes * 15  < score:
+		wrong_sound.play()
 	score = new_score - mistakes * 15
 	score_label.text = "Score: " + str(score)
 	if !all_check.has(false):

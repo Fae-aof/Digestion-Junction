@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dnrwwkh3ruhek"
+path="res://.godot/imported/844147__mihacappy__sfx_wrong_generic.wav-6f73524e0d3003f011914f01bb3d117d.sample"
+
+[deps]
+
+source_file="res://Sound FX/844147__mihacappy__sfx_wrong_generic.wav"
+dest_files=["res://.godot/imported/844147__mihacappy__sfx_wrong_generic.wav-6f73524e0d3003f011914f01bb3d117d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
