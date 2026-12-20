@@ -55,9 +55,6 @@ disable_pH = true
 [node name="Guidebook" parent="." unique_id=554511517 instance=ExtResource("5_m8set")]
 last_page = 1
 
-[node name="Panel" parent="Guidebook" index="0" unique_id=992254887]
-visible = true
-
 [node name="Page 1" parent="Guidebook/Panel/Pages Parent" parent_id_path=PackedInt32Array(554511517, 201944417) index="0" unique_id=1353537392]
 texture = ExtResource("6_r2mh0")
 
@@ -222,23 +219,22 @@ scale = Vector2(0.59999937, 0.59999937)
 texture = ExtResource("14_atwgk")
 
 [node name="Tutorial System" parent="." unique_id=664040848 node_paths=PackedStringArray("panels") instance=ExtResource("19_d3tkx")]
-visible = false
 panels = [NodePath("Panel"), NodePath("Panel2"), NodePath("Panel3"), NodePath("Panel4"), NodePath("Panel5")]
 
 [node name="Panel" parent="Tutorial System" unique_id=1672268019 instance=ExtResource("20_oir2b")]
-offset_left = 138.0
-offset_top = 86.0
-offset_right = 557.0
-offset_bottom = 212.0
+offset_left = 120.0
+offset_top = 181.0
+offset_right = 539.0
+offset_bottom = 307.0
 
 [node name="Label" parent="Tutorial System/Panel/MarginContainer" parent_id_path=PackedInt32Array(1672268019, 971482440) index="0" unique_id=2109823172]
 text = "Click on the flask to add them to the beaker"
 
 [node name="Panel2" parent="Tutorial System" unique_id=1166530074 instance=ExtResource("20_oir2b")]
-offset_left = 830.0
-offset_top = 84.0
-offset_right = 1249.0
-offset_bottom = 210.0
+offset_left = 833.0
+offset_top = 188.0
+offset_right = 1252.0
+offset_bottom = 314.0
 
 [node name="Label" parent="Tutorial System/Panel2/MarginContainer" parent_id_path=PackedInt32Array(1166530074, 971482440) index="0" unique_id=2109823172]
 text = "Click on these buttons to add food molecules"
@@ -254,19 +250,19 @@ text = "Drain - Removes solutions
 Reset - Removes food molecules"
 
 [node name="Panel4" parent="Tutorial System" unique_id=1780395262 instance=ExtResource("20_oir2b")]
-offset_left = 395.0
-offset_top = 303.0
-offset_right = 892.0
-offset_bottom = 429.0
+offset_left = 124.0
+offset_top = 15.0
+offset_right = 521.0
+offset_bottom = 133.0
 
 [node name="Label" parent="Tutorial System/Panel4/MarginContainer" parent_id_path=PackedInt32Array(1780395262, 971482440) index="0" unique_id=2109823172]
-text = "Identify the solutions and fill in the blank labels below each flask"
+text = "Use the guide to identify solutions"
 
 [node name="Panel5" parent="Tutorial System" unique_id=1077168461 instance=ExtResource("20_oir2b")]
-offset_left = 855.0
-offset_top = 589.0
-offset_right = 1192.0
-offset_bottom = 710.0
+offset_left = 818.0
+offset_top = 581.0
+offset_right = 1155.0
+offset_bottom = 702.0
 
 [node name="Label" parent="Tutorial System/Panel5/MarginContainer" parent_id_path=PackedInt32Array(1077168461, 971482440) index="0" unique_id=2109823172]
 text = "Press check to check your answers"

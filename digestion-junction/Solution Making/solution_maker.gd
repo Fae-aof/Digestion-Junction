@@ -36,12 +36,12 @@ var beakers
 var beaker
 var beaker_num = 0
 
-var pH = null
 var pH_solutions_dict = {"hydrochloric acid": 2, "sodium hydrogen carbonate": 8, "water" : 7}
 
 @onready var pouring_sound: AudioStreamPlayer2D = $"Pouring sound"
 @onready var correct_sound: AudioStreamPlayer2D = $"Correct sound"
 @onready var wrong_sound: AudioStreamPlayer2D = $"Wrong sound"
+@onready var complete_sound: AudioStreamPlayer2D = $"Complete sound"
 
 
 func _ready() -> void:
@@ -80,7 +80,7 @@ func _on_drain_pressed() -> void:
 	beaker.drain()
 	for i in flasks:
 		i.reset()
-	pH = null
+	beaker.pH = null
 	beaker.mucus_gone()
 
 func _on_reset_pressed() -> void:
@@ -96,8 +96,8 @@ func flask_pressed(solution_name : String, colour : String):
 		beaker.pH = 7
 
 func _on_p_h_button_pressed() -> void:
-	if pH != null:
-		universal_indicator.move_down(pH)
+	if beaker.pH != null:
+		universal_indicator.move_down(beaker.pH)
 	else:
 		universal_indicator.move()
 
@@ -119,6 +119,9 @@ func _on_check_pressed() -> void:
 	score_label.text = "Score: " + str(score)
 	if !all_check.has(false):
 		next_level.show()
+		check.hide()
+		correct_sound.stop()
+		complete_sound.play()
 		if GameManager.played_levels[level]:
 			GameManager.score += roundi(score * 0.1)
 		else:
@@ -133,7 +136,6 @@ func fix():
 
 func _on_next_level_pressed() -> void:
 	get_tree().change_scene_to_file(level_scene)
-
 
 func _on_water_pressed() -> void:
 	pouring_sound.pitch_scale = randf_range(0.6, 2)
