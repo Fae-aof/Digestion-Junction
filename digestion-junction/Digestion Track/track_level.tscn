@@ -11,12 +11,12 @@
 [ext_resource type="Script" uid="uid://chscomoh11xkm" path="res://Digestion Track/track_spawner.gd" id="7_44aes"]
 [ext_resource type="Resource" uid="uid://boticvbrbrxsk" path="res://Digestion Track/Resources/small_mol_list.tres" id="8_x4dda"]
 [ext_resource type="StyleBox" uid="uid://br3eucqjtj0sg" path="res://Styleboxes/Orange Screen.tres" id="10_vp72e"]
-[ext_resource type="Texture2D" uid="uid://dj21tvj7oexi1" path="res://Sprites/Molecules/mol_maltose.png" id="11_hoved"]
 [ext_resource type="PackedScene" uid="uid://d2a7eqi5tg1lh" path="res://Digestion Track/Track Molecule.tscn" id="12_0mwfd"]
-[ext_resource type="Script" uid="uid://b6m6hpnev7tx3" path="res://Digestion Track/push.gd" id="12_c1ukn"]
 [ext_resource type="Texture2D" uid="uid://ci5311r6qhqwo" path="res://Sprites/Artboard 2.png" id="13_vp72e"]
+[ext_resource type="Texture2D" uid="uid://cgf1a58kok4rl" path="res://Sprites/flasks/blue flask.png" id="14_0mwfd"]
 [ext_resource type="Texture2D" uid="uid://bfol37kc2g5p1" path="res://Sprites/Molecules/mol_starch.png" id="14_4e0s8"]
 [ext_resource type="StyleBox" uid="uid://lj46n5gbr6u1" path="res://Styleboxes/Orange Screen Filled.tres" id="16_uxcu0"]
+[ext_resource type="PackedScene" uid="uid://ccpivivdiaipf" path="res://UI and Menus/main_ui.tscn" id="19_j0l6e"]
 [ext_resource type="PackedScene" uid="uid://djdu5r70ijjak" path="res://UI and Menus/tutorial_system.tscn" id="21_b0pub"]
 [ext_resource type="PackedScene" uid="uid://cawu77v3cvc3t" path="res://UI and Menus/tutorial_box.tscn" id="22_ogluy"]
 
@@ -40,9 +40,6 @@ _data = {
 }
 point_count = 14
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
-radius = 41.04875
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4e0s8"]
 texture = ExtResource("13_vp72e")
 texture_margin_left = 35.0
@@ -58,6 +55,7 @@ track_resource = ExtResource("2_j0l6e")
 
 [node name="Solution Maker" parent="." unique_id=447134398 instance=ExtResource("1_6exo4")]
 follow_viewport_enabled = true
+cheats = true
 disable_milk = false
 disable_bact = false
 disable_check = true
@@ -76,18 +74,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1vivr")
 
 [node name="To Track" type="Button" parent="." unique_id=54326457 groups=["movable"]]
 top_level = true
-offset_left = 1097.0
-offset_top = 598.0
-offset_right = 1279.0
-offset_bottom = 720.0
+offset_left = 1109.0
+offset_top = 622.0
+offset_right = 1291.0
+offset_bottom = 744.0
+scale = Vector2(0.8, 0.8)
 icon = ExtResource("2_vb88u")
 flat = true
 
 [node name="To Lab" type="Button" parent="." unique_id=1669106102 groups=["movable"]]
-offset_left = 1280.0
-offset_top = 598.0
-offset_right = 1462.0
-offset_bottom = 720.0
+offset_left = 1292.0
+offset_top = 622.0
+offset_right = 1474.0
+offset_bottom = 744.0
+scale = Vector2(0.8, 0.8)
 icon = ExtResource("3_uqpas")
 flat = true
 
@@ -150,9 +150,9 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = 45.0
-offset_top = 23.0
-offset_right = 658.0
-offset_bottom = 133.0
+offset_top = 21.0
+offset_right = 694.0
+offset_bottom = 167.0
 grow_horizontal = 0
 theme_override_styles/panel = ExtResource("16_uxcu0")
 
@@ -168,18 +168,30 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="Prompt Title" type="Label" parent="Prompts/MarginContainer" unique_id=366704951]
+[node name="VBoxContainer" type="VBoxContainer" parent="Prompts/MarginContainer" unique_id=1151469787]
+layout_mode = 2
+
+[node name="Prompt Title" type="Label" parent="Prompts/MarginContainer/VBoxContainer" unique_id=366704951]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
+text = "sds"
 horizontal_alignment = 1
+
+[node name="Prompt Desc" type="Label" parent="Prompts/MarginContainer/VBoxContainer" unique_id=1994762279]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_font_sizes/font_size = 21
+text = "sd"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Up" type="Button" parent="." unique_id=1498635010 groups=["movable"]]
 z_index = 5
 offset_left = 2533.3403
-offset_top = 30.999939
+offset_top = 497.00006
 offset_right = 2715.3403
-offset_bottom = 152.99994
+offset_bottom = 619.00006
 rotation = 1.5707964
 scale = Vector2(0.485, 0.485)
 icon = ExtResource("3_uqpas")
@@ -216,43 +228,14 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 36
 text = "Score: "
 
-[node name="Push" type="Button" parent="." unique_id=1504845376 groups=["movable"]]
-offset_left = 1762.0
-offset_top = 575.00006
-offset_right = 1870.0
-offset_bottom = 683.00006
-scale = Vector2(0.73, 0.73)
-pivot_offset = Vector2(52, 56)
-icon = ExtResource("11_hoved")
-flat = true
-script = ExtResource("12_c1ukn")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Push" unique_id=1885295516]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Push/StaticBody2D" unique_id=1435681678]
-position = Vector2(55, 55)
-shape = SubResource("CircleShape2D_1vivr")
-
-[node name="Label" type="Label" parent="Push" unique_id=1342905106]
-layout_mode = 0
-offset_left = -61.69861
-offset_top = 110.79452
-offset_right = 188.30139
-offset_bottom = 177.79453
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 22
-text = "Click to toggle moving
-Use to push molecules"
-horizontal_alignment = 1
-
 [node name="Answers2" type="Panel" parent="." unique_id=1261696820 groups=["movable"]]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = 43.0
-offset_top = 175.0
-offset_right = 656.0
-offset_bottom = 568.0
+offset_top = 185.0
+offset_right = 693.0
+offset_bottom = 618.0
 grow_horizontal = 0
 theme_override_styles/panel = ExtResource("16_uxcu0")
 
@@ -273,84 +256,184 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/h_separation = 20
-columns = 2
+columns = 5
 
-[node name="Label" type="Label" parent="Answers2/MarginContainer/Components" unique_id=1157815933]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=1167162326]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer" unique_id=684017241]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer" unique_id=1189944171]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components" unique_id=904629848]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer2" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=1988965430]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer2" unique_id=1557940255]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer2" unique_id=250431420]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label3" type="Label" parent="Answers2/MarginContainer/Components" unique_id=322065580]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer3" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=2012446839]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer3" unique_id=1981575630]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer3" unique_id=9381485]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label4" type="Label" parent="Answers2/MarginContainer/Components" unique_id=142363359]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer4" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=491262863]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer4" unique_id=783683313]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer4" unique_id=3048217]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label5" type="Label" parent="Answers2/MarginContainer/Components" unique_id=1776962081]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer5" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=1842227194]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer5" unique_id=1713976804]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer5" unique_id=1770410396]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label6" type="Label" parent="Answers2/MarginContainer/Components" unique_id=1987434540]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer6" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=99427682]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer6" unique_id=15695303]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer6" unique_id=134569187]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label7" type="Label" parent="Answers2/MarginContainer/Components" unique_id=800144340]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer7" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=410574543]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer7" unique_id=522587460]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer7" unique_id=20684059]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Label8" type="Label" parent="Answers2/MarginContainer/Components" unique_id=1758487664]
-custom_minimum_size = Vector2(230, 0)
+[node name="VBoxContainer8" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=1917453975]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer8" unique_id=1439881283]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer8" unique_id=1951054337]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 18
+text = "Starch"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer9" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=671542448]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer9" unique_id=1703482352]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer9" unique_id=1587586154]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_font_sizes/font_size = 18
+text = "Starch"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer10" type="VBoxContainer" parent="Answers2/MarginContainer/Components" unique_id=1135942578]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Answers2/MarginContainer/Components/VBoxContainer10" unique_id=1100628519]
+custom_maximum_size = Vector2(80, 110)
+layout_mode = 2
+texture = ExtResource("14_0mwfd")
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="Answers2/MarginContainer/Components/VBoxContainer10" unique_id=896579092]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23529412, 0.09803922, 0.007843138, 1)
+theme_override_font_sizes/font_size = 18
 text = "Starch"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -376,10 +459,10 @@ visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 19.0
-offset_top = 231.0
-offset_right = 652.0
-offset_bottom = 545.0
+offset_left = 42.0
+offset_top = 186.0
+offset_right = 695.0
+offset_bottom = 618.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_4e0s8")
 
@@ -395,7 +478,7 @@ flat = true
 icon_alignment = 1
 
 [node name="Marker2D" type="Marker2D" parent="Game Panel" unique_id=634532084]
-position = Vector2(527, 212)
+position = Vector2(545, 339)
 
 [node name="Marker2D2" type="Marker2D" parent="Game Panel" unique_id=1642215591]
 position = Vector2(33, 35)
@@ -409,10 +492,10 @@ follow_viewport_enabled = true
 panels = [NodePath("Panel"), NodePath("Panel2"), NodePath("Panel3"), NodePath("Panel4")]
 
 [node name="Panel" parent="Tutorial System" unique_id=1672268019 instance=ExtResource("22_ogluy")]
-offset_left = 29.0
+offset_left = 46.0
 offset_top = 23.0
-offset_right = 663.0
-offset_bottom = 192.0
+offset_right = 693.0
+offset_bottom = 167.0
 
 [node name="Label" parent="Tutorial System/Panel/MarginContainer" parent_id_path=PackedInt32Array(1672268019, 971482440) index="0" unique_id=2109823172]
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
@@ -430,8 +513,8 @@ theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
 text = "You can see food enter the Digestive Track here."
 
 [node name="Panel3" parent="Tutorial System" unique_id=665775784 instance=ExtResource("22_ogluy")]
-offset_left = 194.0
-offset_top = 579.0
+offset_left = 199.0
+offset_top = 596.0
 offset_right = 522.0
 offset_bottom = 705.0
 
@@ -440,24 +523,27 @@ theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
 text = "Tap the arrow to go to the lab"
 
 [node name="Sprite2D" type="Sprite2D" parent="Tutorial System/Panel3" unique_id=805531192]
-position = Vector2(-101, 79)
+position = Vector2(-115, 72)
+scale = Vector2(0.83908045, 0.877193)
 texture = ExtResource("3_uqpas")
 
 [node name="Panel4" parent="Tutorial System" unique_id=186251409 instance=ExtResource("22_ogluy")]
-offset_left = 18.0
-offset_top = 228.0
-offset_right = 652.0
-offset_bottom = 554.0
+offset_left = 41.0
+offset_top = 186.0
+offset_right = 693.0
+offset_bottom = 615.0
 
 [node name="Label" parent="Tutorial System/Panel4/MarginContainer" parent_id_path=PackedInt32Array(186251409, 971482440) index="0" unique_id=2109823172]
 theme_override_colors/font_color = Color(0.19731167, 0.10264345, 0.01974534, 1)
 text = "Identify the mixture of solutions required based on the instructions. Then press pour to find out if it is correct!"
 
+[node name="Main UI" parent="." unique_id=863827586 instance=ExtResource("19_j0l6e")]
+return_scene = "res://Levels/Start Menu.tscn"
+
 [connection signal="pressed" from="To Track" to="." method="_on_to_track_pressed"]
 [connection signal="pressed" from="To Lab" to="." method="_on_to_lab_pressed"]
 [connection signal="pressed" from="Up" to="." method="_on_up_pressed"]
 [connection signal="pressed" from="Down" to="." method="_on_down_pressed"]
-[connection signal="pressed" from="Push" to="Push" method="_on_pressed"]
 [connection signal="pressed" from="Answers2/Pour Solution" to="." method="_on_pour_solution_pressed"]
 [connection signal="pressed" from="Game Panel/Button" to="." method="_on_button_pressed"]
 

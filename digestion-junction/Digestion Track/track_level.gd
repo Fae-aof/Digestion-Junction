@@ -3,9 +3,6 @@ extends CanvasLayer
 @onready var solution_maker: CanvasLayer = $"Solution Maker"
 @onready var camera: Camera2D = $Camera2D
 @onready var mixed_scene = preload("res://Solution Making/mixed_solution.tscn")
-@onready var solution_marker: Marker2D = $"Solution Marker"
-@onready var label: RichTextLabel = $"Components List/MarginContainer/RichTextLabel"
-@onready var spawner: Node2D = $Spawner
 @onready var part_label: Label = $"Part Label"
 @onready var track: Node2D = $"Track Spot/Track"
 @onready var score: Label = $Score
@@ -15,10 +12,9 @@ extends CanvasLayer
 var at_lab = false
 var moving = false
 
-@onready var prompt_title: Label = $"Prompts/MarginContainer/Prompt Title"
+@onready var prompt_title: Label = $"Prompts/MarginContainer/VBoxContainer/Prompt Title"
+@onready var prompt_desc: Label = $"Prompts/MarginContainer/VBoxContainer/Prompt Desc"
 var labels
-
-@onready var push: Button = $Push
 
 var y_coords = [0, 450, 315]
 var y_mrk = 0
@@ -45,7 +41,6 @@ var peri_ongoing = false
 
 #guide
 @onready var guidebook: CanvasLayer = $"Solution Maker/Guidebook"
-@onready var close: Button = $"Solution Maker/Guidebook/Close"
 
 
 func _process(delta: float) -> void:
@@ -76,6 +71,7 @@ func update_prompt():
 	if sections <= 6:
 		track.score += 150
 		prompt_title.text = titles[sections]
+		prompt_desc.text = guide[sections]
 		track.update_hl(locations[sections])
 
 func _on_to_track_pressed() -> void:
@@ -88,14 +84,6 @@ func _on_to_track_pressed() -> void:
 		await get_tree().create_timer(0.4).timeout
 		moving = false
 	
-func update_labels():
-	for i in labels:
-		i.text = ""
-		i.add_theme_color_override("font_color", Color("3c1902"))
-	var count = 0
-	for i in solution_maker.beaker.components:
-		labels[count].text = i
-		count += 1
 
 func _on_to_lab_pressed() -> void:
 	if !at_lab and !moving:
@@ -108,7 +96,6 @@ func _on_to_lab_pressed() -> void:
 
 func _on_pour_solution_pressed() -> void:
 	var incorrect = solution_maker.beaker.components.duplicate()
-	success()
 	for i in solution_maker.beaker.components:
 		if answers.has(i):
 			incorrect.erase(i)
@@ -130,12 +117,6 @@ func success():
 	track.area_complete()
 	sections += 1
 	update_prompt()
-
-func add_solution(components : Array):
-	var new_solution = mixed_scene.instantiate()
-	solution_marker.add_child(new_solution)
-	new_solution.position = Vector2(0, 0)
-	new_solution.fill_up(components)
 
 
 func _on_up_pressed() -> void:
@@ -173,14 +154,38 @@ func peri_start():
 
 func _on_guide_button_pressed() -> void:
 	guidebook.show()
-	close.show()
 
 func _on_close_pressed() -> void:
 	guidebook.hide()
-	close.hide()
 
 
 func _on_button_pressed() -> void:
 	peri_ongoing = true
 	button.global_position = Vector2(randf_range(but_mark.global_position.x, but_mark2.global_position.x), randf_range(but_mark.global_position.y, but_mark2.global_position.y))
 	track.decay = 1.5
+
+func update_labels():
+	labels = []
+	var boxes = components.get_children()
+	var sprite = solution_maker.beaker.sprites.duplicate()
+	for i in solution_maker.beaker.components:
+		var box = boxes.pop_front()
+		if box == null:
+			return
+		labels.append(box.get_node("Label2"))
+		box.show()
+		box.get_node("TextureRect").texture = sprite.pop_front()
+		box.get_node("Label2").text = i
+	for i in boxes:
+		i.hide()
+
+
+
+#func update_labels():
+	#for i in labels:
+		#i.text = ""
+		#i.add_theme_color_override("font_color", Color("3c1902"))
+	#var count = 0
+	#for i in solution_maker.beaker.components:
+		#labels[count].text = i
+		#count += 1

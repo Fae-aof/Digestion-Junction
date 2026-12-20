@@ -43,6 +43,9 @@ var pH_solutions_dict = {"hydrochloric acid": 2, "sodium hydrogen carbonate": 8,
 @onready var wrong_sound: AudioStreamPlayer2D = $"Wrong sound"
 @onready var complete_sound: AudioStreamPlayer2D = $"Complete sound"
 
+@onready var water_sprite = preload("res://Sprites/flasks/water.png")
+@onready var milk_sprite = preload("res://Sprites/flasks/milk.png")
+
 
 func _ready() -> void:
 	beakers = beaker_parent.get_children()
@@ -57,6 +60,8 @@ func _ready() -> void:
 		pH_button.hide()
 	if disable_check:
 		check.hide()
+		score_label.hide()
+		$Cheat.hide()
 	for i in flask_count:
 		var new_flask = flask_scene.instantiate()
 		flask_parent.add_child(new_flask)
@@ -88,8 +93,8 @@ func _on_reset_pressed() -> void:
 	for i in $Casein.get_children():
 		i.queue_free()
 
-func flask_pressed(solution_name : String, colour : String):
-	beaker.add_solution(solution_name, colour)
+func flask_pressed(solution_name : String, colour : String, sprite : Texture):
+	beaker.add_solution(solution_name, colour, sprite)
 	if pH_solutions_dict.has(solution_name):
 		beaker.change_pH(pH_solutions_dict[solution_name])
 	elif beaker.pH == null:
@@ -141,14 +146,14 @@ func _on_water_pressed() -> void:
 	pouring_sound.pitch_scale = randf_range(0.6, 2)
 	pouring_sound.volume_db = randf_range(0, 2)
 	pouring_sound.play()
-	beaker.add_solution("water", "7cb8fb48")
+	beaker.add_solution("water", "7cb8fb48", water_sprite)
 	beaker.change_pH(7)
 	
 func _on_milk_pressed() -> void:
 	pouring_sound.pitch_scale = randf_range(0.6, 2)
 	pouring_sound.volume_db = randf_range(0, 2)
 	pouring_sound.play()
-	beaker.add_solution("milk", "ffffff70")
+	beaker.add_solution("milk", "ffffff70", milk_sprite)
 	beaker.change_pH(7)
 	beaker.milk_added()
 
@@ -193,3 +198,8 @@ func _on_next_beaker_pressed() -> void:
 	beaker.process_mode = PROCESS_MODE_INHERIT
 	beaker.show()
 	update_flasks()
+
+
+func _on_cheat_pressed() -> void:
+	for i in flasks:
+		i.flask_label.text = i.solution

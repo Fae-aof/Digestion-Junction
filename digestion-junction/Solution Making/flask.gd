@@ -17,13 +17,13 @@ var correct = false
 var incorrect = false
 var past_answer = ""
 
-signal add_solution(solution_name : String)
+signal add_solution
 
 func _on_button_pressed() -> void:
 	pouring_sound.pitch_scale = randf_range(0.6, 2)
 	pouring_sound.volume_db = randf_range(4, 5.5)
 	pouring_sound.play()
-	add_solution.emit(solution, colour)
+	add_solution.emit(solution, colour, button.icon)
 	button.disabled = true
 
 func reset():
