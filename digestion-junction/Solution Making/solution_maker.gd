@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+#scoring + level
 @export var level : int
 @onready var score_label: Label = $"Score Label"
 var score = 0
@@ -11,38 +12,40 @@ var mistakes = 0
 @onready var next_level: Button = $"Next Level"
 @onready var flask_scene = preload("res://Solution Making/flask.tscn")
 
-@onready var lactose_scene = preload("res://Nutrients/Lactose.tscn")
-@onready var casein_scene = preload("res://Nutrients/Casein.tscn")
-@onready var milk_marker: Marker2D = $Milk/Marker2D
 
 @export var level_scene : String
 @export var solutions_list: solution_list
 @export var sprites_list: sprite_list
 @export var flask_count : int
 
+#settings for levels
 @export var cheats = false
 @export var disable_pH = false
 @export var disable_milk = true
 @export var disable_bact = true
 @export var disable_check = false
+
+#node references for settings
 @onready var check: Button = $Check
 @onready var milk: Button = $Milk
 @onready var bacteria_button: Button = $"Bacteria button"
 
-var flasks
-
+#beaker and flask set up
 @onready var beaker_parent: Node2D = $"Beaker Parent"
 var beakers
 var beaker
 var beaker_num = 0
+var flasks
 
 var pH_solutions_dict = {"hydrochloric acid": 2, "sodium hydrogen carbonate": 8, "water" : 7}
 
+#sound sfx
 @onready var pouring_sound: AudioStreamPlayer2D = $"Pouring sound"
 @onready var correct_sound: AudioStreamPlayer2D = $"Correct sound"
 @onready var wrong_sound: AudioStreamPlayer2D = $"Wrong sound"
 @onready var complete_sound: AudioStreamPlayer2D = $"Complete sound"
 
+#sprites for track level
 @onready var water_sprite = preload("res://Sprites/flasks/water.png")
 @onready var milk_sprite = preload("res://Sprites/flasks/milk.png")
 
